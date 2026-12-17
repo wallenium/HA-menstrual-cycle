@@ -2965,9 +2965,9 @@ class MenstruationStatisticsCard extends HTMLElement {
         .stat-val { font-size: 18px; font-weight: 700; color: var(--primary-color, #c0392b); }
         .stat-key { font-size: 10px; color: var(--secondary-text-color, #666); margin-top: 2px; }
         .regularity-badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: auto; }
-        .reg-very_regular { background: color-mix(in srgb, var(--success-color, #27ae60) 16%, transparent); color: var(--success-color, #27ae60); }
-        .reg-regular { background: color-mix(in srgb, var(--warning-color, #f39c12) 16%, transparent); color: var(--warning-color, #8a5300); }
-        .reg-irregular { background: color-mix(in srgb, var(--error-color, #e74c3c) 14%, transparent); color: var(--error-color, #e74c3c); }
+        .reg-very_regular { background: color-mix(in srgb, var(--success-color, #27ae60) 16%, transparent); color: color-mix(in srgb, var(--success-color, #27ae60) 50%, var(--primary-text-color, #212121)); }
+        .reg-regular { background: color-mix(in srgb, var(--warning-color, #f39c12) 16%, transparent); color: color-mix(in srgb, var(--warning-color, #f39c12) 50%, var(--primary-text-color, #212121)); }
+        .reg-irregular { background: color-mix(in srgb, var(--error-color, #e74c3c) 14%, transparent); color: color-mix(in srgb, var(--error-color, #e74c3c) 50%, var(--primary-text-color, #212121)); }
         .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .bar-label { flex: 0 0 120px; font-size: 12px; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .bar-outer { flex: 1; height: 10px; background: var(--secondary-background-color, #f0f0f0); border-radius: 5px; overflow: hidden; }

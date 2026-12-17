@@ -197,6 +197,31 @@ function testCalendarRenderingStates() {
   console.log('  ✓ renders phase markers and cycle-day tooltip');
 }
 
+function testDayButtonNameContainsItsVisibleText() {
+  const card = new CardClass();
+  card.setConfig({ entity: 'sensor.menstruation', show_fertile_period: true, show_ovulation_marker: true, show_cycle_day_numbers: true });
+  card.hass = makeHass();
+  const model = card._buildModel();
+  const buttons = [];
+  for (let month = 5; month < 12; month++) { // past and predicted months, so confidence letters occur too
+    card._viewDate = new Date(2026, month, 1, 12, 0, 0, 0);
+    buttons.push(...card._calendarGrid(model, 'en').split('<button').slice(1));
+  }
+  let withCycleDay = 0;
+  let withChip = 0;
+  for (const button of buttons) {
+    const text = [/class="day-number">(\d+)</, /class="cycle-day">(\d+)</, /class="confidence-chip"[^>]*>(\w)</]
+      .map((re) => (button.match(re) || [])[1])
+      .filter(Boolean);
+    if (!text.length) continue; // the empty filler cells of the neighbouring months
+    withCycleDay += /class="cycle-day"/.test(button) ? 1 : 0;
+    withChip += /class="confidence-chip"/.test(button) ? 1 : 0;
+    assert.ok(button.includes(`aria-label="${text.join(' ')}. `), `aria-label starts with the visible text "${text.join(' ')}": ${button.slice(0, 200)}`);
+  }
+  assert.ok(withCycleDay > 0 && withChip > 0, 'the fixture covers days with a cycle day number and with a confidence chip');
+  console.log('  ✓ day button name contains the visible day, cycle day and confidence letter (axe label-content-name-mismatch)');
+}
+
 function testLutealForecastMarker() {
   const render = (nfp) => {
     const card = new CardClass();
@@ -1242,6 +1267,7 @@ function testPainStrengthInTheMonthGrid() {
   testRegistration,
   testWeekStartOption,
   testCalendarRenderingStates,
+  testDayButtonNameContainsItsVisibleText,
   testOvulationMarkerToggle,
   testPredictedCycleRendering,
   testPredictedCyclesToggle,

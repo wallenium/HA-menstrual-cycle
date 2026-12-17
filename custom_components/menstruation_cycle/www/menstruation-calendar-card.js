@@ -1499,13 +1499,20 @@ class MenstruationCalendarCard extends HTMLElement {
       if (isLutealForecast) hintParts.push(this._t('luteal_forecast_hint'));
       if (pain) hintParts.push(this._t('pain_strength_day').replace('{n}', String(pain)));
       const cycleHint = hintParts.join(' · ');
+      // The accessible name must contain every visible text of the button (WCAG 2.5.3, axe label-content-name-mismatch):
+      // the day number, the cycle day number and the confidence letter, in the order they are drawn.
+      const visibleText = [
+        day,
+        this._config?.show_cycle_day_numbers && Number.isFinite(st.cycleDay) ? st.cycleDay : '',
+        isPredictedDay ? (confidenceLevel === 'high' ? 'H' : confidenceLevel === 'medium' ? 'M' : 'L') : '',
+      ].filter((part) => part !== '').join(' ');
       items.push(`
         <button
           class="${classes}"
           type="button"
           data-iso="${iso}"
           title="${cycleHint}"
-          aria-label="${day}. ${cycleHint}"
+          aria-label="${visibleText}. ${cycleHint}"
           tabindex="${isFocused ? '0' : '-1'}"
         >
           <span class="day-number">${day}</span>
