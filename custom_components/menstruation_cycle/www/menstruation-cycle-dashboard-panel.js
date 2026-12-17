@@ -8313,9 +8313,10 @@
       const shown = rows.slice(0, this._historySearch.limit);
       const lang = this._lang || 'en';
       const dayFormat = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      // No aria-label on the row: its name is the visible date plus chips (WCAG 2.5.3); the edit hint is the tooltip.
       const list = shown.map((row) => {
         const label = dayFormat.format(new Date(`${row.date}T12:00:00`));
-        return `<li><button type="button" class="hs-row" data-action="hs-open" data-date="${escapeHtml(row.date)}" aria-label="${escapeHtml(this._t('dashboard_hs_edit_aria').replace('{date}', label))}"><span class="hs-date">${escapeHtml(label)}</span><span class="hs-chips">${row.chips.map((chip) => `<span class="hs-chip">${escapeHtml(chip.text)}</span>`).join('')}</span></button></li>`;
+        return `<li><button type="button" class="hs-row" data-action="hs-open" data-date="${escapeHtml(row.date)}" title="${escapeHtml(this._t('dashboard_hs_edit_aria').replace('{date}', label))}"><span class="hs-date">${escapeHtml(label)}</span><span class="hs-chips">${row.chips.map((chip) => `<span class="hs-chip">${escapeHtml(chip.text)}</span>`).join('')}</span></button></li>`;
       }).join('');
       const more = rows.length > shown.length ? `<button type="button" class="hs-more" data-action="hs-more">${escapeHtml(this._t('dashboard_hs_more'))}</button>` : '';
       return `<p class="helper" aria-live="polite">${escapeHtml(rows.length ? this._t('dashboard_hs_count').replace('{count}', String(rows.length)) : this._t('dashboard_hs_none'))}</p>
