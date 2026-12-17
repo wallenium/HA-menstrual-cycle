@@ -1325,6 +1325,7 @@ _NOTIFY_STRINGS: dict[str, dict[str, str]] = {
         "rhythm_ring_remove": "{name}: the ring comes out today, the ring-free week starts (usual 28-day rhythm; your leaflet is authoritative).",
         "rhythm_ring_insert": "{name}: the ring-free week ends today, a new ring is due (usual 28-day rhythm; your leaflet is authoritative).",
         "action_renewed": "Started today",
+        "action_open_profile": "Open profile",
         "unprotected_title": "Unprotected intercourse logged",
         "unprotected_message": "{name}: unprotected intercourse was logged. If a pregnancy is not wanted, a pharmacy or doctor can advise on emergency contraception right away - the sooner, the better.",
         "pregnancy_title": "Pregnancy",
@@ -1406,6 +1407,7 @@ _NOTIFY_STRINGS: dict[str, dict[str, str]] = {
         "rhythm_ring_remove": "{name}: heute kommt der Ring raus, die ringfreie Woche beginnt (üblicher 28-Tage-Rhythmus; maßgeblich ist der Beipackzettel).",
         "rhythm_ring_insert": "{name}: die ringfreie Woche endet heute, ein neuer Ring ist fällig (üblicher 28-Tage-Rhythmus; maßgeblich ist der Beipackzettel).",
         "action_renewed": "Heute neu begonnen",
+        "action_open_profile": "Profil öffnen",
         "unprotected_title": "Ungeschützter Verkehr eingetragen",
         "unprotected_message": "{name}: Es wurde ungeschützter Verkehr eingetragen. Wenn keine Schwangerschaft gewünscht ist, können Apotheke oder Arztpraxis sofort zur Notfallverhütung beraten - je früher, desto besser.",
         "pregnancy_title": "Schwangerschaft",
@@ -1487,6 +1489,7 @@ _NOTIFY_STRINGS: dict[str, dict[str, str]] = {
         "rhythm_ring_remove": "{name} : l'anneau est à retirer aujourd'hui, la semaine sans anneau commence (rythme habituel de 28 jours ; la notice fait foi).",
         "rhythm_ring_insert": "{name} : la semaine sans anneau se termine aujourd'hui, un nouvel anneau est à poser (rythme habituel de 28 jours ; la notice fait foi).",
         "action_renewed": "Commencé aujourd'hui",
+        "action_open_profile": "Ouvrir le profil",
         "unprotected_title": "Rapport non protégé saisi",
         "unprotected_message": "{name} : un rapport non protégé a été saisi. Si une grossesse n'est pas souhaitée, une pharmacie ou un médecin peut conseiller tout de suite sur la contraception d'urgence - le plus tôt est le mieux.",
         "pregnancy_title": "Grossesse",
@@ -1568,6 +1571,7 @@ _NOTIFY_STRINGS: dict[str, dict[str, str]] = {
         "rhythm_ring_remove": "{name}: hoy se retira el anillo y empieza la semana sin anillo (ritmo habitual de 28 días; manda el prospecto).",
         "rhythm_ring_insert": "{name}: hoy termina la semana sin anillo, toca un anillo nuevo (ritmo habitual de 28 días; manda el prospecto).",
         "action_renewed": "Empezado hoy",
+        "action_open_profile": "Abrir perfil",
         "unprotected_title": "Relación sin protección registrada",
         "unprotected_message": "{name}: se registró una relación sin protección. Si no se desea un embarazo, una farmacia o un médico pueden orientar de inmediato sobre la anticoncepción de emergencia: cuanto antes, mejor.",
         "pregnancy_title": "Embarazo",
@@ -1649,6 +1653,7 @@ _NOTIFY_STRINGS: dict[str, dict[str, str]] = {
         "rhythm_ring_remove": "{name}: ringen tas ut idag och den ringfria veckan börjar (vanlig rytm på 28 dagar; bipacksedeln gäller).",
         "rhythm_ring_insert": "{name}: den ringfria veckan slutar idag, en ny ring ska sättas in (vanlig rytm på 28 dagar; bipacksedeln gäller).",
         "action_renewed": "Påbörjad idag",
+        "action_open_profile": "Öppna profil",
         "unprotected_title": "Oskyddat samlag loggat",
         "unprotected_message": "{name}: oskyddat samlag har loggats. Om graviditet inte önskas kan ett apotek eller en läkare genast ge råd om akut preventivmedel - ju tidigare desto bättre.",
         "pregnancy_title": "Graviditet",
@@ -2194,6 +2199,10 @@ async def _async_send_notification(
 
     notify_domain, notify_service = _resolve_notify_target(entry)
     target = f"{notify_domain}.{notify_service}"
+    # Link to this person's profile in the dashboard panel (to log something afterwards) — only while the panel exists,
+    # otherwise the link would lead nowhere. One place for every reminder instead of one per caller.
+    open_label = _notify_strings(hass.config.language)["action_open_profile"]
+    open_uri = f"/{_DASHBOARD_PANEL_URL_PATH}?profile={_profile_from_entry(entry)}" if hass.data.get(_DASHBOARD_PANEL_REGISTERED_KEY) else None
     if not hass.services.has_service(notify_domain, notify_service):
         _LOGGER.warning("Notify service %s does not exist, cannot send notification for %s", target, entry.entry_id)
         async_create_notify_target_issue(hass, entry.entry_id, entry.title, target)
@@ -2203,12 +2212,16 @@ async def _async_send_notification(
             await hass.services.async_call(
                 "persistent_notification",
                 "create",
-                {"title": title, "message": message, "notification_id": f"menstruation_cycle_{entry.entry_id}_{title}"},
+                {
+                    "title": title,
+                    "message": f"{message}\n\n[{open_label}]({open_uri})" if open_uri else message,
+                    "notification_id": f"menstruation_cycle_{entry.entry_id}_{title}",
+                },
             )
         else:
             payload: dict[str, Any] = {"title": title, "message": message}
-            if actions and notify_service.startswith("mobile_app_"):
-                payload["data"] = {"actions": actions}
+            if notify_service.startswith("mobile_app_") and (actions or open_uri):
+                payload["data"] = {"actions": [*(actions or []), *([{"action": "URI", "title": open_label, "uri": open_uri}] if open_uri else [])]}
             await hass.services.async_call(notify_domain, notify_service, payload, blocking=True)  # blocking: a failing service must reach the except below
         async_delete_notify_target_issue(hass, entry.entry_id)
     except Exception as ex:  # noqa: BLE001 - a bad/misconfigured notify target must never crash the scheduled run

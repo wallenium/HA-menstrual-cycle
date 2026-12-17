@@ -1235,6 +1235,11 @@
       const available = this._availableEntities || this._getAvailableEntitiesFallback();
       const userId = this._hass?.user?.id;
       if (available.length > 0) {
+        // Link from a notification (`?profile=<slug>`): select that profile once per link, whatever was chosen before.
+        const linkedProfile = new URLSearchParams(window.location.search).get('profile');
+        const linked = linkedProfile && linkedProfile !== this._linkedProfileApplied ? available.find((e) => e.profile === linkedProfile) : null;
+        if (linkedProfile) this._linkedProfileApplied = linkedProfile;
+        if (linked) this._selectedEntityId = linked.entityId;
         const currentStillValid = this._selectedEntityId && available.some((e) => e.entityId === this._selectedEntityId);
         if (!currentStillValid) {
           const savedEntityId = userId ? this._getSelectedEntity(userId) : null;

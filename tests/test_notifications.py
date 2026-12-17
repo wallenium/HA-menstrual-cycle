@@ -1638,13 +1638,16 @@ class MobileActionTests(unittest.TestCase):
 
 
 class NotifyTargetTests(unittest.TestCase):
-    def _send(self, service_exists: bool, call=None, **options):
+    def _send(self, service_exists: bool, call=None, panel: bool = False, **options):
         entry = _entry(**{const.CONF_NOTIFY_SERVICE: "notify.mobile_app_phone", **options})
+        entry.data = {const.CONF_PROFILE: "sarah_b"}
         hass = SimpleNamespace(
             services=SimpleNamespace(
                 has_service=lambda domain, service: service_exists,
                 async_call=call or AsyncMock(),
-            )
+            ),
+            config=SimpleNamespace(language="en"),
+            data={integration._DASHBOARD_PANEL_REGISTERED_KEY: panel},
         )
         entry.title = "Sarah"
         with _issue_recorder() as issues:
@@ -1663,6 +1666,17 @@ class NotifyTargetTests(unittest.TestCase):
         self.assertEqual((domain, service), ("notify", "mobile_app_phone"))
         self.assertEqual(payload["data"], {"actions": [{"action": "A", "title": "x"}]})
         self.assertEqual(issues, [("delete", "notify_target_unavailable_e1")])
+
+    def test_open_profile_link_is_added_while_the_dashboard_panel_exists(self) -> None:
+        call, _ = self._send(True, panel=True)
+        self.assertEqual(
+            call.await_args.args[2]["data"]["actions"],
+            [{"action": "A", "title": "x"}, {"action": "URI", "title": "Open profile", "uri": "/cycle-dashboard?profile=sarah_b"}],
+        )
+        call, _ = self._send(True, panel=True, **{const.CONF_NOTIFY_SERVICE: ""})
+        self.assertTrue(call.await_args.args[2]["message"].endswith("[Open profile](/cycle-dashboard?profile=sarah_b)"))
+        call, _ = self._send(True, panel=False, **{const.CONF_NOTIFY_SERVICE: ""})
+        self.assertEqual(call.await_args.args[2]["message"], "M")
 
     def test_failing_call_raises_issue_without_raising(self) -> None:
         call, issues = self._send(True, call=AsyncMock(side_effect=RuntimeError("boom")))
