@@ -1600,7 +1600,7 @@ class MenstruationGaugeCard extends HTMLElement {
     this._pendingTimelineState = null;
     if (!Number.isFinite(targetLeft)) return false;
     if (typeof strip.scrollTo === 'function') {
-      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'auto' });
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'instant' }); // not 'auto': .tl-strip has scroll-behavior: smooth, so the month read right after would still be the old one
     } else {
       strip.scrollLeft = Math.max(0, targetLeft);
     }
@@ -1685,7 +1685,7 @@ class MenstruationGaugeCard extends HTMLElement {
     this._updateTimelineNavState();
   }
 
-  _centerTimelineStrip(behavior = 'auto') {
+  _centerTimelineStrip(behavior = 'instant') {
     const strip = this.shadowRoot?.querySelector?.('[data-timeline-strip]');
     const anchor = strip?.querySelector?.('.tl-month-col.is-anchor');
     if (!strip || !anchor) return;
@@ -1711,7 +1711,7 @@ class MenstruationGaugeCard extends HTMLElement {
     this._timelineMonth = new Date(baseMonth.getFullYear(), baseMonth.getMonth(), 1, 12, 0, 0, 0);
     const targetLeft = Math.max(0, target.offsetLeft - Math.max(0, (strip.clientWidth - target.offsetWidth) / 2));
     if (typeof strip.scrollTo === 'function') {
-      strip.scrollTo({ left: targetLeft, behavior: 'auto' });
+      strip.scrollTo({ left: targetLeft, behavior: 'instant' });
     } else {
       strip.scrollLeft = targetLeft;
     }
@@ -1754,7 +1754,7 @@ class MenstruationGaugeCard extends HTMLElement {
     if (!restored && !this._timelineHasCenteredOnce && strip.clientWidth > 0) {
       const _scrollToAnchor = () => {
         const focused = this._focusTimelineOnTodayMonth();
-        if (!focused) this._centerTimelineStrip('auto');
+        if (!focused) this._centerTimelineStrip('instant');
       };
       _scrollToAnchor();
       requestAnimationFrame(() => {

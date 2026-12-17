@@ -5032,6 +5032,13 @@
 
       if (target instanceof HTMLInputElement && target.dataset.action === 'quick-log-date-change') {
         this._quickLogDate = target.value || this._todayIso();
+        // The "bis" input got its min when the dialog was drawn (= today, so min == max). Without this the end date
+        // stayed pinned to today after picking an earlier start; no re-render here, it would drop the focus.
+        const endInput = this.shadowRoot?.querySelector('[data-action="quick-log-end-date-change"]');
+        if (endInput) {
+          endInput.min = this._quickLogDate;
+          if (endInput.value && endInput.value < this._quickLogDate) { endInput.value = ''; this._quickLogEndDate = null; }
+        }
         return;
       }
 
