@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "custom_components" / "menstruation_cycle"
-LANGS = ("de", "en", "es", "fr", "sv")
+LANGS = ("de", "en", "es", "fr", "pl", "sv")
 
 
 def _keys(data: dict, prefix: str = "") -> set[str]:

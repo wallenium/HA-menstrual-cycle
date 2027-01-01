@@ -132,7 +132,7 @@ def _stock(product: str, quantity: int = 1) -> dict:
 class TodoStringTableTests(unittest.TestCase):
     def test_every_language_has_the_same_keys_and_placeholders(self) -> None:
         table = integration._TODO_STRINGS
-        self.assertEqual(set(table), {"de", "en", "es", "fr", "sv"})
+        self.assertEqual(set(table), {"de", "en", "es", "fr", "pl", "sv"})
         fields = lambda text: set(re.findall(r"\{(\w+)\}", text))
         for lang, strings in table.items():
             self.assertEqual(set(strings), set(table["en"]), lang)

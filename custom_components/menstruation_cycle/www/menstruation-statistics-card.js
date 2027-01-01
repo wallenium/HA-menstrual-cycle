@@ -96,7 +96,7 @@ function mergeConfig(config) {
 }
 
 // Languages the doctor report can be exported in (code, name in its own language).
-const REPORT_LANGUAGES = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['sv', 'Svenska']];
+const REPORT_LANGUAGES = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['pl', 'Polski'], ['sv', 'Svenska']];
 
 function getLang(hass) {
   return _mcStatisticsCardI18n.normalizeLang(hass?.locale?.language || hass?.language || 'en');

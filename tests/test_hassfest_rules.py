@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "custom_components" / "menstruation_cycle"
-LANGS = ("de", "en", "es", "fr", "sv")
+LANGS = ("de", "en", "es", "fr", "pl", "sv")
 FILES = ["strings.json", *(f"translations/{lang}.json" for lang in LANGS)]
 MANIFEST = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
 STRINGS = json.loads((ROOT / "strings.json").read_text(encoding="utf-8"))

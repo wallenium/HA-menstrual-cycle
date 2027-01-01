@@ -20,7 +20,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT_ROOT = ROOT / "custom_components" / "menstruation_cycle"
 _PKG = "tstest_platforms"
-LANGS = ("de", "en", "es", "fr", "sv")
+LANGS = ("de", "en", "es", "fr", "pl", "sv")
 
 _PATCHER = None
 const = todo = logbook = calendar = image = event = None

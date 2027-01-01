@@ -1,0 +1,1416 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cykl menstruacyjny",
+        "description": "Utwórz profil (nazwa użytkownika i nazwa wyświetlana) do śledzenia cyklu.",
+        "data": {
+          "profile": "Nazwa użytkownika/profil",
+          "friendly_name": "Nazwa wyświetlana",
+          "icon": "Ikona (opcjonalnie, np. mdi:calendar-heart)",
+          "onboarding_stage": "Etap początkowy",
+          "dashboard_enabled": "Pokaż Panel cyklu na pasku bocznym",
+          "copy_settings_from": "Skopiuj ustawienia z"
+        },
+        "data_description": {
+          "dashboard_enabled": "Dodaje opcjonalną, osobną stronę Panel cyklu do paska bocznego Home Assistanta. Można to później zmienić w opcjach.",
+          "copy_settings_from": "Przejmuje wspólne preferencje innego profilu (cel i wyprzedzenie powiadomień, tryb NPR, jednostkę temperatury, poziom widoczności, przełącznik kalendarza) jako punkt wyjścia. Pozostaw puste, aby zacząć od zera. Nie kopiuje niczego osobistego, np. powiązanej osoby ani ręcznie ustawionej długości cyklu."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień konfigurację profilu",
+        "description": "Zaktualizuj nazwę wyświetlaną, ikonę lub etap początkowy tego profilu. Wszystkie inne ustawienia (powiadomienia, widoczność, etapy życia, ...) znajdziesz w oknie Konfiguruj/Opcje integracji.",
+        "data": {
+          "friendly_name": "Nazwa wyświetlana",
+          "icon": "Ikona (opcjonalnie, np. mdi:calendar-heart)",
+          "onboarding_stage": "Etap początkowy"
+        }
+      }
+    },
+    "error": {
+      "invalid_profile": "Profil musi zawierać litery lub cyfry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia cyklu menstruacyjnego",
+        "description": "Ustawienia ogólne. Włącz poniżej wybrane etapy życia, aby skonfigurować ich szczegóły na kolejnych ekranach.",
+        "data": {
+          "friendly_name": "Nazwa wyświetlana",
+          "icon": "Ikona (opcjonalnie, np. mdi:calendar-heart)",
+          "birth_date": "Data urodzenia (RRRR-MM-DD, opcjonalnie — włącza wyświetlanie wieku i poprawia tryb przed pierwszą miesiączką)",
+          "period_duration_days": "Czas trwania okresu (dni)",
+          "cycle_length_override": "Ręczna długość cyklu (dni, 0 = automatycznie)",
+          "num_predictions": "Liczba prognozowanych przyszłych cykli",
+          "nfp_analysis_mode": "Tryb analizy NPR",
+          "onboarding_stage": "Etap początkowy",
+          "dashboard_enabled": "Pokaż Panel cyklu na pasku bocznym",
+          "calendar_enabled": "Pokaż encję kalendarza cyklu",
+          "ics_feed_enabled": "Publiczny kanał kalendarza ICS",
+          "ics_partner_content": "Zawartość linku dla partnera",
+          "calendar_pregnancy_events": "Kalendarz: przewidywany termin porodu",
+          "calendar_contraception_events": "Kalendarz: terminy antykoncepcji",
+          "calendar_logged_periods": "Kalendarz: zapisane okresy",
+          "calendar_luteal_forecast": "Kalendarz: okres na podstawie fazy lutealnej",
+          "calendar_ovulation_events": "Kalendarz: owulacja na podstawie Twoich wpisów",
+          "visibility_level": "Poziom widoczności"
+        },
+        "data_description": {
+          "period_duration_days": "Ile dni zwykle trwa okres (1–14).",
+          "cycle_length_override": "Zastępuje automatycznie obliczoną średnią długość cyklu. Ustaw 0, aby używać wartości obliczonej z historii (zalecane). Ustaw 20–38, aby na stałe określić długość cyklu używaną do obliczania dni płodnych i owulacji.",
+          "num_predictions": "Ile początków przyszłych cykli wygenerować (1–12). Domyślnie 6.",
+          "onboarding_stage": "Wybierz: przed pierwszą miesiączką, wczesna faza nauki po pierwszej miesiączce albo ustabilizowany cykl.",
+          "dashboard_enabled": "Dodaje opcjonalną, osobną stronę Panel cyklu do paska bocznego Home Assistanta.",
+          "calendar_enabled": "Tworzy natywną encję calendar.profile_cycle z przewidywanym okresem, dniami płodnymi i owulacją, dostępną w kalendarzu Home Assistanta i w wyzwalaczach automatyzacji calendar.*. Wyłącz, jeśli jej nie potrzebujesz - te same wydarzenia są nadal dostępne przez osobny eksport kanału ICS.",
+          "ics_feed_enabled": "Udostępnia kanał kalendarza (ICS) z przewidywanym okresem, dniami płodnymi i owulacją tego profilu pod tajnym adresem URL. Domyślnie wyłączone. Każdy, kto zna ten adres, może odczytać prognozy bez logowania do Home Assistanta, więc udostępniaj go świadomie (np. w aplikacji kalendarza partnera). Niedostępne dla profili prywatnych. Administratorzy otrzymują adres w Panelu cyklu; aby unieważnić udostępniony adres, użyj tam opcji „Nowy adres kanału” (stary przestaje działać natychmiast), skorzystaj ze zgłoszenia naprawy albo wyłącz kanał.",
+          "ics_partner_content": "Co zawiera link do kanału kalendarza dla partnera: przewidywane okresy i dni płodne (domyślnie), tylko dni płodne albo tylko okresy. Link dla partnera jest widoczny obok linku kanału w Panelu cyklu i nigdy nie zawiera dnia owulacji, wizyt, antykoncepcji ani dat związanych z ciążą.",
+          "calendar_pregnancy_events": "Dodaje obliczony termin porodu jako wydarzenie całodniowe do kalendarza cyklu i kanału ICS. Domyślnie wyłączone - kanał ICS jest udostępniany za pomocą tokenu (np. w kalendarzu partnera).",
+          "calendar_contraception_events": "Dodaje terminy odnowienia (wkładka domaciczna, implant, zastrzyk), koniec opakowania tabletek oraz kolejne kroki przy plastrze/pierścieniu do kalendarza cyklu i kanału ICS. Domyślnie wyłączone - kanał ICS jest udostępniany za pomocą tokenu (np. w kalendarzu partnera).",
+          "calendar_logged_periods": "Pokazuje zapisane okresy (z ostatnich 12 miesięcy) jako wydarzenia w kalendarzu cyklu i kanale ICS, a nie tylko prognozy. Domyślnie wyłączone - kanał ICS jest udostępniany za pomocą tokenu (np. w kalendarzu partnera).",
+          "calendar_luteal_forecast": "Pokazuje datę okresu obliczoną z własnej długości fazy lutealnej (owulacja plus wyuczona faza lutealna) jako wydarzenie w kalendarzu cyklu i kanale ICS, gdy tylko jest znana i dopóki leży w przyszłości. Domyślnie wyłączone - kanał ICS jest udostępniany za pomocą tokenu (np. w kalendarzu partnera).",
+          "calendar_ovulation_events": "Pokazuje dla każdego cyklu z ostatnich 12 miesięcy dzień owulacji, na który wskazują Twoje wpisy (potwierdzony wzrost temperatury, a w razie jego braku dzień po pierwszym dodatnim teście owulacyjnym), jako wydarzenie w kalendarzu cyklu i kanale ICS. Domyślnie wyłączone - kanał ICS jest udostępniany za pomocą tokenu (np. w kalendarzu partnera).",
+          "nfp_analysis_mode": "Określa sposób obliczania owulacji i dni płodnych. 'hybrid' (domyślnie) uczy się z zapisanych temperatur, a w razie ich braku korzysta ze wzoru statystycznego. 'strict' pokazuje owulację i dni płodne tylko wtedy, gdy w bieżącym cyklu potwierdzono wzrost temperatury.",
+          "visibility_level": "Określa, ile danych tego profilu pojawia się w atrybutach czujnika (pulpity, karty i ekrany przeglądowe aplikacji mobilnej). „Pełna” (domyślnie) pokazuje wszystko jak dotychczas. „Tylko status” pokazuje jedynie ogólne wartości związane z prognozą (następny okres / bieżąca faza), bez objawów i szczegółów zdrowotnych. „Prywatna” nie pokazuje prawie nic poza tym, że profil istnieje. Dotyczy tylko atrybutów czujnika — bezpośrednio wywoływane usługi (np. get_full_history) działają bez zmian, ponieważ integracja nie potrafi rozróżnić, które urządzenie lub która osoba je wywołuje."
+        },
+        "sections": {
+          "notifications": {
+            "name": "Powiadomienia",
+            "description": "Kiedy i dokąd wysyłać przypomnienia.",
+            "data": {
+              "notifications_enabled": "Włącz powiadomienia",
+              "notify_service": "Usługa powiadomień (opcjonalnie)",
+              "notify_partner_service": "Usługa powiadomień partnera (opcjonalnie)",
+              "notify_time": "Godzina powiadomień",
+              "notify_period_enabled": "Powiadom przed początkiem okresu",
+              "notify_period_lead_days": "Wyprzedzenie: okres (dni)",
+              "notify_fertile_enabled": "Powiadom o początku dni płodnych",
+              "notify_fertile_lead_days": "Wyprzedzenie: dni płodne (dni)",
+              "notify_ovulation_enabled": "Powiadom o szacowanej owulacji",
+              "notify_ovulation_lead_days": "Wyprzedzenie: owulacja (dni)",
+              "notify_log_reminder_enabled": "Wieczorne przypomnienie o wpisie",
+              "notify_log_reminder_time": "Godzina wieczornego przypomnienia",
+              "notify_recap_enabled": "Podsumowanie po każdym cyklu",
+              "notify_overdue_enabled": "Powiadom, gdy okres się spóźnia",
+              "notify_checkup_enabled": "Powiadom przed terminem badania kontrolnego",
+              "notify_fertile_mute_hormonal": "Bez powiadomień o płodności przy antykoncepcji hormonalnej",
+              "notify_unprotected_hint": "Wskazówka po stosunku bez zabezpieczenia",
+              "notify_pregnancy_updates": "Cotygodniowa wiadomość o ciąży",
+              "notify_cycle_hint": "Wskazówka przy nietypowej długości cyklu",
+              "notify_test_hint": "Wskazówka, kiedy zrobić test ciążowy",
+              "notify_lh_hint": "Wskazówka, kiedy zacząć testy owulacyjne",
+              "notify_pattern_hint": "Zapowiedź powtarzających się objawów",
+              "notify_temp_reminder": "Przypomnienie o pomiarze temperatury podstawowej",
+              "notify_period_luteal": "Przypomnienie o okresie na podstawie fazy lutealnej"
+            },
+            "data_description": {
+              "notifications_enabled": "Wysyła powiadomienie, gdy okres ma się zacząć jutro albo gdy dziś zaczynają się dni płodne.",
+              "notify_service": "Cel powiadomień Home Assistanta. Pozostaw puste, aby domyślnie używać trwałego powiadomienia (widocznego w interfejsie HA).",
+              "notify_partner_service": "Opcjonalny drugi cel powiadomień (np. telefon partnera), który otrzymuje tylko przypomnienia o datach - okres, dni płodne i owulacja - nigdy odznaki, objawy ani inne dane zdrowotne. Przy poziomie widoczności „Prywatna” nic nie jest wysyłane; dni płodne i owulacja są wysyłane tylko przy poziomie „Pełna”. Pozostaw puste, aby wyłączyć.",
+              "notify_time": "Godzina wysyłania powiadomień o okresie, dniach płodnych, owulacji i odznakach (domyślnie 08:00). Wcześniej były wysyłane tuż po północy. Zmiana działa od razu po zapisaniu ustawień.",
+              "notify_period_enabled": "Wysyła powiadomienie ustawioną liczbę dni przed przewidywanym początkiem okresu. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_period_lead_days": "Ile dni przed przewidywanym początkiem okresu powiadomić (0–7). 1 (domyślnie) oznacza dzień wcześniej, 0 ten sam dzień.",
+              "notify_fertile_enabled": "Wysyła powiadomienie ustawioną liczbę dni przed przewidywanym początkiem dni płodnych. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_fertile_lead_days": "Ile dni przed przewidywanym początkiem dni płodnych powiadomić (0–7). 0 (domyślnie) oznacza ten sam dzień.",
+              "notify_ovulation_enabled": "Wysyła powiadomienie ustawioną liczbę dni przed szacowanym dniem owulacji. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_ovulation_lead_days": "Ile dni przed szacowanym dniem owulacji powiadomić (0–7). 0 (domyślnie) oznacza ten sam dzień.",
+              "notify_log_reminder_enabled": "Wysyła przypomnienie, gdy na dziś nic jeszcze nie zapisano (początek cyklu lub objawy). Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_log_reminder_time": "Godzina wieczornego przypomnienia o wpisie (domyślnie 20:00).",
+              "notify_recap_enabled": "Wysyła krótkie podsumowanie (długość cyklu i okresu w porównaniu ze średnią oraz dni z bólem) po zapisaniu początku nowego cyklu. Trafia tylko do celu powiadomień tego profilu. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_overdue_enabled": "Wysyła jedno powiadomienie, gdy od przewidywanego początku okresu minęło 7 dni i nie został on zapisany (ten sam próg co we wskazówce naprawy), z przyciskiem „Okres się zaczął”. Nie jest wysyłane, dopóki prognozy mają niską pewność. Trafia tylko do celu tego profilu. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_checkup_enabled": "Wysyła jedno powiadomienie 14 dni przed terminem następnego badania kontrolnego (ostatnie zapisane badanie plus ustawiony niżej odstęp) albo jednorazowo, jeśli termin już minął. Wymaga odstępu większego niż 0. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_fertile_mute_hormonal": "Pomija powiadomienia o dniach płodnych i owulacji, gdy bieżąca metoda antykoncepcji jest hormonalna (tabletka, wkładka hormonalna, implant, plaster, pierścień, zastrzyk), ponieważ cykl jest wtedy zwykle zahamowany. Stan czujnika i panel pozostają bez zmian. Domyślnie wyłączone.",
+              "notify_unprotected_hint": "Gdy na dziś lub na jeden z ostatnich 5 dni zapisano stosunek bez zabezpieczenia, wysyła jedną neutralną wskazówkę: jeśli ciąża nie jest planowana, lekarz lub farmaceuta może doradzić w sprawie antykoncepcji awaryjnej, a im wcześniej, tym lepiej. Bez dawkowania i porad medycznych. Nie jest wysyłana w czasie ciąży ani menopauzy. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_pregnancy_updates": "Gdy tryb ciąży jest włączony, raz w tygodniu (w dniu tygodnia, w którym zaczęła się ciąża) wysyła krótką, neutralną wiadomość z bieżącym tygodniem oraz informację na początku 2. i 3. trymestru. Bez porad medycznych.",
+              "notify_cycle_hint": "Po zapisaniu nowego okresu wysyła jedną neutralną wskazówkę, jeśli trzy ostatnie cykle były krótsze niż 21 dni lub dłuższe niż 38 dni albo jeśli ostatni cykl różnił się od Twojej średniej o 10 lub więcej dni. To nie jest diagnoza, a jedynie sugestia, by wspomnieć o tym na następnej wizycie.",
+              "notify_test_hint": "Po owulacji potwierdzonej wpisami temperatury oraz śluzu/szyjki macicy wysyła 14 dni później jedną neutralną wiadomość: mniej więcej od teraz test ciążowy jest miarodajny. To tylko orientacyjna zasada, nie porada medyczna. Pomijane w ciąży oraz przy antykoncepcji hormonalnej, jeśli wyciszono dla niej powiadomienia o płodności. Bez potwierdzonej owulacji liczony jest dzień po pierwszym dodatnim teście LH w cyklu. Domyślnie wyłączone.",
+              "notify_lh_hint": "Kilka dni przed spodziewaną owulacją wysyła raz na cykl neutralną wiadomość, że to dobry moment na rozpoczęcie testów owulacyjnych (LH). Nie jest wysyłana, jeśli w cyklu jest już dodatni test LH lub potwierdzona owulacja. To tylko orientacyjna zasada, nie porada medyczna. Pomijane, gdy powiadomienia o płodności są wyciszone z powodu antykoncepcji hormonalnej. Domyślnie wyłączone.",
+              "notify_pattern_hint": "Raz na cykl i objaw, krótko przed tym, jak zwykle pojawia się zapisywany przez Ciebie objaw (np. ból głowy lub wzdęcia mniej więcej w te same dni w większości ostatnich cykli), krótka, neutralna wiadomość o tym uprzedza. To zwykłe zliczanie własnych wpisów, bez porad medycznych i diagnoz. Wymaga co najmniej czterech zapisanych cykli. Wysyłane tylko do własnego celu powiadomień, nigdy do partnera. Domyślnie wyłączone.",
+              "notify_temp_reminder": "O godzinie powiadomień przypomina o zmierzeniu i zapisaniu temperatury podstawowej w okolicy spodziewanej owulacji, dopóki nie potwierdzono wzrostu temperatury. Tylko dla osób, które regularnie zapisują temperaturę (co najmniej 3 z ostatnich 7 dni), i tylko jeśli dzisiejszej temperatury jeszcze nie zapisano. Domyślnie wyłączone.",
+              "notify_period_luteal": "Dla „spodziewanego okresu” używa daty z własnej długości fazy lutealnej (owulacja plus wyuczona faza lutealna), gdy tylko da się ją obliczyć; w przeciwnym razie używana jest data z kalendarza. Od tej daty liczone są także wskazówka i powiadomienie „okres się spóźnia”. Domyślnie wyłączone."
+            }
+          },
+          "pill": {
+            "name": "Przypomnienie o tabletce",
+            "description": "Codzienne przypomnienie o tabletce, ponowne przypomnienie i przerwa między opakowaniami.",
+            "data": {
+              "notify_pill_enabled": "Przypomnienie o tabletce",
+              "notify_pill_time": "Godzina przypomnienia o tabletce",
+              "notify_pill_followup_hours": "Ponowne przypomnienie o tabletce (godziny)",
+              "pill_pause_days": "Przerwa w tabletkach (dni na opakowanie)",
+              "pill_pack_start": "Początek bieżącego opakowania tabletek",
+              "notify_pill_gap_enabled": "Wskazówka, gdy brakuje wpisów o tabletce"
+            },
+            "data_description": {
+              "notify_pill_enabled": "Wysyła codzienne przypomnienie z przyciskiem „Tabletka przyjęta” (cele w aplikacji mobilnej), gdy tabletka jest bieżącą metodą antykoncepcji profilu. Dotknięcie przycisku zapisuje dzisiejsze przyjęcie, a po zapisaniu tabletki przypomnienie nie jest już wysyłane. Przy plastrze lub pierścieniu przypomina o krokach zwykłego 28-dniowego rytmu (zmiana, usunięcie, nowe opakowanie), z przyciskiem „Rozpoczęto dzisiaj” w dniach nowego opakowania. Domyślnie wyłączone. Wymaga opcji „Włącz powiadomienia” powyżej.",
+              "notify_pill_time": "Godzina przypomnienia o tabletce (domyślnie 09:00).",
+              "notify_pill_followup_hours": "Po ilu godzinach od przypomnienia wysłać drugie, jeśli dzisiejszej tabletki nadal nie zapisano. 0 = wyłączone (domyślnie, maks. 12; pomijane, jeśli wypadłoby po północy).",
+              "pill_pause_days": "Liczba dni bez tabletek między opakowaniami (np. 7 dla 21/7, 4 dla 24/4). W czasie tej przerwy, rozpoznawanej po serii co najmniej 21 zapisanych dni z tabletką, przypomnienia nie są wysyłane. 0 = stosowanie ciągłe, bez przerwy (domyślnie, maks. 7).",
+              "pill_pack_start": "Pierwszy dzień bieżącego opakowania (opcjonalnie). Karta tabletek umieszcza wtedy dzisiejszy dzień w opakowaniu według tej daty, zamiast zgadywać na podstawie zapisanych przyjęć. Zakłada się, że kolejne opakowania następują bez odstępu, więc po zmianie rytmu podaj nową datę. Pozostaw puste, aby szacować na podstawie wpisów.",
+              "notify_pill_gap_enabled": "Rozszerza przypomnienie o tabletce o neutralną wskazówkę, gdy przez 2 lub więcej dni z rzędu nie zapisano przyjęcia: jeśli pominięto tabletki, ochrona może być osłabiona, patrz ulotka. Wymaga ustawienia powyżej przerwy między opakowaniami (lub luki dłuższej niż 7 dni), aby zwykłej przerwy nie uznać za pominięte tabletki. Domyślnie wyłączone. Wymaga przypomnienia o tabletce."
+            }
+          },
+          "tracking": {
+            "name": "Śledzenie i integracje",
+            "description": "Jednostka temperatury, powiązane czujniki i przypomnienie o badaniu kontrolnym.",
+            "data": {
+              "temperature_unit": "Jednostka wprowadzania temperatury podstawowej",
+              "basal_temp_sensor_entity_id": "Czujnik temperatury podstawowej",
+              "checkup_interval_months": "Odstęp między badaniami kontrolnymi (miesiące)",
+              "linked_person_entity_id": "Powiązana osoba w Home Assistancie (opcjonalnie)"
+            },
+            "data_description": {
+              "temperature_unit": "W jakiej jednostce interpretować wartości basal_temp zapisywane usługą log_symptoms/add_symptom. Dane i czujnik temperatury podstawowej zawsze pozostają w stopniach Celsjusza — Home Assistant automatycznie wyświetla je w jednostce ustawionej w Twojej instancji HA.",
+              "basal_temp_sensor_entity_id": "Opcjonalny czujnik temperatury (np. inteligentny termometr). Jego odczyt jest importowany jako dzisiejsza temperatura podstawowa przy starcie integracji i o północy; wartość zapisana ręcznie nigdy nie jest nadpisywana.",
+              "checkup_interval_months": "Po ilu miesiącach od ostatniej zapisanej wizyty u ginekologa/cytologii wskazówka naprawy ma zasugerować rutynowe badanie. 0 = wyłączone (domyślnie 12). Dotyczy tylko profili, w których zapisano taką wizytę.",
+              "linked_person_entity_id": "Powiąż ten profil z istniejącą osobą (Ustawienia → Osoby). Jeśli ta osoba ma zdjęcie, aplikacja mobilna może je pokazać jako zdjęcie profilowe."
+            }
+          },
+          "life_stages": {
+            "name": "Etapy życia",
+            "description": "Włącz etap życia, aby skonfigurować go w następnym kroku.",
+            "data": {
+              "pregnancy_enabled": "Włącz tryb ciąży",
+              "pre_menarche_enabled": "Włącz śledzenie przed pierwszą miesiączką",
+              "menopause_enabled": "Włącz tryb menopauzy",
+              "postpartum_enabled": "Włącz tryb połogu"
+            },
+            "data_description": {
+              "pregnancy_enabled": "Włącza tryb śledzenia ciąży i pokazuje następnie ekran szczegółów.",
+              "pre_menarche_enabled": "Śledzi oznaki dojrzewania przed pierwszą miesiączką (menarche) i pokazuje następnie ekran szczegółów.",
+              "menopause_enabled": "Włącza tryb śledzenia menopauzy i pokazuje następnie ekran szczegółów.",
+              "postpartum_enabled": "Włącza tryb śledzenia połogu i pokazuje następnie ekran szczegółów."
+            }
+          }
+        }
+      },
+      "pregnancy": {
+        "title": "Szczegóły ciąży",
+        "description": "Skonfiguruj śledzenie ciąży.",
+        "data": {
+          "pregnancy_start_date": "Data początku ciąży (RRRR-MM-DD)",
+          "pregnancy_high_risk": "Ciąża wysokiego ryzyka",
+          "pregnancy_risk_notes": "Uwagi o ryzyku (opcjonalnie, np. schorzenie lub co obserwować)"
+        },
+        "data_description": {
+          "pregnancy_start_date": "Pierwszy dzień ostatniej miesiączki (OM). Pozostaw puste, aby użyć ostatniego zapisanego początku cyklu."
+        }
+      },
+      "menarche": {
+        "title": "Szczegóły okresu przed pierwszą miesiączką",
+        "description": "Skonfiguruj śledzenie przed pierwszą miesiączką.",
+        "data": {
+          "family_menarche_age": "Wiek pierwszej miesiączki w rodzinie (8–20, opcjonalnie)"
+        },
+        "data_description": {
+          "family_menarche_age": "Wiek pierwszej miesiączki w rodzinie (matka/siostra), używany do oszacowania spodziewanego wieku."
+        }
+      },
+      "menopause": {
+        "title": "Szczegóły menopauzy",
+        "description": "Skonfiguruj śledzenie menopauzy.",
+        "data": {
+          "menopause_start_date": "Data początku menopauzy (RRRR-MM-DD)"
+        },
+        "data_description": {
+          "menopause_start_date": "Data początku menopauzy (RRRR-MM-DD). Pozostaw puste, jeśli nieznana."
+        }
+      },
+      "postpartum": {
+        "title": "Szczegóły połogu",
+        "description": "Skonfiguruj okres śledzenia połogu.",
+        "data": {
+          "postpartum_start_date": "Data urodzenia dziecka (RRRR-MM-DD)",
+          "postpartum_duration_days": "Okres śledzenia połogu (dni, domyślnie 42)"
+        },
+        "data_description": {
+          "postpartum_start_date": "Data urodzenia dziecka. Służy do obliczenia okresu śledzenia połogu.",
+          "postpartum_duration_days": "Ile dni po porodzie pozostać w trybie połogu (1–365). Domyślnie 42 (6 tygodni)."
+        }
+      },
+      "confirm": {
+        "title": "Sprawdź i potwierdź",
+        "description": "Przed zapisaniem sprawdź wartości podane na poprzednich ekranach:\n\n{summary}\n\nZatwierdź, aby zapisać, lub zamknij okno, aby odrzucić wszystko i zacząć od nowa."
+      }
+    },
+    "error": {
+      "invalid_date": "Nieprawidłowy format daty. Użyj RRRR-MM-DD.",
+      "invalid_menarche_age": "Wiek musi być liczbą od 8 do 20.",
+      "invalid_cycle_length_override": "Długość cyklu musi być liczbą od 20 do 38 albo 0, aby używać automatycznego obliczania."
+    }
+  },
+  "services": {
+    "log_product_usage": {
+      "name": "Zapisz użycie produktu",
+      "description": "Zapisuje użycie produktu higienicznego na potrzeby minutnika i statystyk długoterminowych.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "product": {
+          "name": "Produkt",
+          "description": "Rodzaj produktu do zapisania."
+        },
+        "action": {
+          "name": "Działanie",
+          "description": "Rodzaj użycia, np. used (użyto) lub emptied (opróżniono)."
+        },
+        "quantity": {
+          "name": "Ilość",
+          "description": "Ile produktów lub opróżnień dodać."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Opcjonalna data ISO do uzupełnienia wstecz. Domyślnie dzisiaj."
+        },
+        "area_id": {
+          "name": "Obszar",
+          "description": "Obszar Home Assistanta, do którego należy zapas lub użycie."
+        }
+      }
+    },
+    "reimport_basal_temp_statistics": {
+      "name": "Ponownie zaimportuj statystyki temperatury podstawowej",
+      "description": "Wymusza nowy import historycznych odczytów temperatury podstawowej do statystyk długoterminowych Home Assistanta. Zwykle odbywa się to raz automatycznie; użyj, aby spróbować ponownie, jeśli wcześniejsza próba nic nie znalazła.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik temperatury podstawowej lub cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "get_full_history": {
+      "name": "Pobierz pełną historię",
+      "description": "Pobiera kompletną, nieskróconą historię objawów (i użycia produktów) profilu z podanej liczby ostatnich dni. Omija limity rozmiaru atrybutów czujnika, które przy bardzo obszernej historii mogą całkowicie pominąć symptom_history.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Ile ostatnich dni uwzględnić (1-730). Domyślnie 180."
+        }
+      }
+    },
+    "get_cycle_predictions": {
+      "name": "Pobierz prognozy cyklu",
+      "description": "Pobiera szacunki dni płodnych i dnia owulacji dla minionych i przyszłych cykli, nie tylko bieżącego — te same szacunki, które karta kalendarza pokazuje dla każdego wyświetlanego cyklu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "days_back": {
+          "name": "Dni wstecz",
+          "description": "Ile dni minionych cykli uwzględnić (1-1825). Domyślnie 365."
+        },
+        "future_cycles": {
+          "name": "Przyszłe cykle",
+          "description": "Ile przyszłych cykli prognozować (0-24). Domyślnie 3."
+        }
+      }
+    },
+    "export_full_backup": {
+      "name": "Eksportuj pełną kopię zapasową (wszystkie profile)",
+      "description": "Zapisuje jeden plik JSON z kompletem danych (historia, objawy, użycie produktów, dane o ciąży/pierwszej miesiączce/menopauzie/połogu, ...) wszystkich skonfigurowanych profili — jako kopię zapasową, a nie tylko daty początków cyklu jednego profilu jak export_history. Token kanału kalendarza jest celowo pomijany ze względów bezpieczeństwa.",
+      "fields": {
+        "filename": {
+          "name": "Nazwa pliku",
+          "description": "Podstawowa nazwa pliku (bez rozszerzenia). Jeśli pozostanie pusta, nazwa ze znacznikiem czasu zostanie utworzona automatycznie."
+        }
+      }
+    },
+    "import_cycle_history": {
+      "name": "Importuj historię cyklu (z innej aplikacji)",
+      "description": "Importuje daty początków cyklu, dodając je do istniejących — w przeciwieństwie do set_cycle_history dotychczasowa historia zostaje zachowana. Automatycznie przyjmuje daty ISO (RRRR-MM-DD) i z kropkami (DD.MM.RRRR); daty z ukośnikami są odczytywane tylko po jawnym ustawieniu date_format, bo kolejność dnia i miesiąca jest inaczej niejednoznaczna. Daty, których nie da się odczytać, są pomijane i zgłaszane, a import nie jest przerywany.",
+      "fields": {
+        "dates": {
+          "name": "Daty",
+          "description": "Lista dat do zaimportowania w formacie ISO, z kropkami lub (po ustawieniu date_format) z ukośnikami."
+        },
+        "date_format": {
+          "name": "Format daty",
+          "description": "Jak interpretować daty z ukośnikami: 'auto' (domyślnie) przyjmuje tylko daty ISO/z kropkami, 'dmy' traktuje DD/MM/RRRR jako dzień na początku, 'mdy' traktuje MM/DD/RRRR jako miesiąc na początku."
+        },
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "import_symptom_history": {
+      "name": "Importuj historię objawów (z innej aplikacji)",
+      "description": "Importuje zbiorczo wpisy objawów, dodając je do istniejących — dotychczasowe wartości dla danej daty nigdy nie są nadpisywane, uzupełniane są tylko luki, a całość jest zapisywana jednorazowo. Każdy wpis to obiekt z datą i tymi samymi polami co add_symptom; basal_temp jest odczytywane w jednostce temperatury ustawionej w profilu. Wpisy, które nie przejdą walidacji, są pomijane i zgłaszane, a import nie jest przerywany.",
+      "fields": {
+        "entries": {
+          "name": "Wpisy",
+          "description": "Lista obiektów, każdy z polem 'date' oraz polami add_symptom (np. pain, mood, basal_temp)."
+        },
+        "date_format": {
+          "name": "Format daty",
+          "description": "Jak interpretować daty z ukośnikami: 'auto' (domyślnie) przyjmuje tylko daty ISO/z kropkami, 'dmy' traktuje DD/MM/RRRR jako dzień na początku, 'mdy' traktuje MM/DD/RRRR jako miesiąc na początku."
+        },
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "import_full_backup": {
+      "name": "Importuj pełną kopię zapasową (wszystkie profile)",
+      "description": "Przywraca dane z pliku zapisanego wcześniej przez export_full_backup. Przywraca tylko do już skonfigurowanych profili (dopasowanych po identyfikatorze) — nigdy nie tworzy nowego profilu. Tryb 'merge' (domyślnie) tylko uzupełnia luki i nigdy nie nadpisuje posiadanych danych; tryb 'overwrite' całkowicie zastępuje dane dopasowanego profilu zawartością kopii. Wymaga confirm: true.",
+      "fields": {
+        "filename": {
+          "name": "Nazwa pliku",
+          "description": "Nazwa pliku kopii zapasowej do odczytania z folderu menstruation_cycle_exports (bez ścieżki)."
+        },
+        "mode": {
+          "name": "Tryb",
+          "description": "'merge' tylko uzupełnia brakujące dane i niczego nie nadpisuje. 'overwrite' całkowicie zastępuje dane dopasowanego profilu kopią zapasową."
+        },
+        "confirm": {
+          "name": "Potwierdź",
+          "description": "Musi mieć wartość true, aby potwierdzić tę operację zapisu."
+        }
+      }
+    },
+    "repair_storage": {
+      "name": "Napraw/zdiagnozuj dane",
+      "description": "Diagnostyka tylko do odczytu obejmująca zapisane dane wszystkich skonfigurowanych profili. Zgłasza miejsca, w których normalizacja po cichu odrzuciła lub zresetowała nieprawidłową wartość (np. cycle_length_override spoza zakresu, nierozpoznane onboarding_stage lub visibility_level, nieczytelne wpisy historii/objawów/użycia produktów), oraz niespójności znaczeniowe (np. pregnancy_data oznaczone jako aktywne bez start_date albo jednocześnie aktywne ciąża i menopauza). Niczego nie zmienia."
+    },
+    "send_test_notification": {
+      "name": "Wyślij powiadomienie testowe",
+      "description": "Wysyła krótką wiadomość testową do celu powiadomień profilu, aby sprawdzić, czy przypomnienia docierają. Działa także przy wyłączonych powiadomieniach.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "add_cycle_start": {
+      "name": "Dodaj dzień początku cyklu",
+      "description": "Dodaje jeden potwierdzony dzień krwawienia w formacie RRRR-MM-DD.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "remove_cycle_start": {
+      "name": "Usuń dzień początku cyklu",
+      "description": "Usuwa jeden potwierdzony dzień krwawienia w formacie RRRR-MM-DD.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "set_cycle_history": {
+      "name": "Zastąp całą historię cyklu",
+      "description": "Zastępuje całą historię potwierdzonych krwawień listą dat.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "dates": {
+          "name": "Daty",
+          "description": "Lista dat dni krwawienia w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "set_period_duration": {
+      "name": "Ustaw czas trwania okresu w dniach",
+      "description": "Ustawia prognozowany czas trwania okresu (używany do oznaczeń na kartach).",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Czas trwania okresu w dniach (1-14)."
+        }
+      }
+    },
+    "erase_all_history": {
+      "name": "Usuń całą historię cyklu",
+      "description": "Działanie nieodwracalne. Usuwa całą zapisaną historię. Zabezpieczenia: - działa tylko, gdy `erase_all` ma dokładnie wartość `true` - wymaga jawnego podania `entity_id` (ID czujnika). Pomaga to zapobiec przypadkowemu usunięciu (np. polecenie powłoki bez celu).",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "erase_all": {
+          "name": "Usuń wszystko",
+          "description": "Musi mieć dokładnie wartość true, aby potwierdzić usunięcie."
+        }
+      }
+    },
+    "export_history": {
+      "name": "Eksportuj historię cyklu",
+      "description": "Eksportuje bieżącą historię do pliku lokalnego. Pliki są zapisywane w `/config/menstruation_cycle_exports/`. Obsługiwane formaty: `csv`, `txt`.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "format": {
+          "name": "Format",
+          "description": "Format pliku eksportu: csv lub txt."
+        },
+        "filename": {
+          "name": "Nazwa pliku",
+          "description": "Opcjonalna nazwa pliku bez rozszerzenia."
+        }
+      }
+    },
+    "refresh_cycle_model": {
+      "name": "Odśwież model cyklu",
+      "description": "Przelicza ponownie wszystkie wartości czujnika zależne od dat, w tym liczbę dni do następnego przewidywanego początku.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "manage_household_inventory": {
+      "name": "Zarządzaj zapasami domowymi",
+      "description": "Zarządza wspólnym domowym zapasem tamponów, podpasek, kubeczków, wkładek higienicznych i majtek menstruacyjnych.",
+      "fields": {
+        "inventory_action": {
+          "name": "Działanie na zapasach",
+          "description": "Co zrobić z zapasem: set, add, consume, set_thresholds, add_to_shopping_list, reset, set_area_tracking."
+        },
+        "product": {
+          "name": "Produkt",
+          "description": "Rodzaj produktu."
+        },
+        "quantity": {
+          "name": "Ilość",
+          "description": "Liczba sztuk."
+        },
+        "warning_threshold": {
+          "name": "Próg ostrzegawczy",
+          "description": "Stan zapasu, przy którym pojawia się ostrzeżenie."
+        },
+        "critical_threshold": {
+          "name": "Próg krytyczny",
+          "description": "Stan zapasu, przy którym jest on uznawany za krytyczny."
+        },
+        "member": {
+          "name": "Domownik",
+          "description": "Domownik, do którego należy zapas."
+        },
+        "underwear_total_owned": {
+          "name": "Posiadane majtki menstruacyjne",
+          "description": "Łączna liczba posiadanych par majtek menstruacyjnych."
+        },
+        "area_id": {
+          "name": "Obszar",
+          "description": "Obszar Home Assistanta, do którego należy zapas lub użycie."
+        },
+        "enabled": {
+          "name": "Włączone",
+          "description": "Włącza lub wyłącza śledzenie zapasów domowych."
+        }
+      }
+    },
+    "add_symptom": {
+      "name": "Dodaj lub zaktualizuj objawy dla daty",
+      "description": "Dodaje lub aktualizuje dane o objawach dla wybranej daty. Dane są łączone z istniejącymi wpisami.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        },
+        "symptom_data": {
+          "name": "Dane o objawach",
+          "description": "Wartości objawów do zapisania dla tej daty."
+        }
+      }
+    },
+    "remove_symptom": {
+      "name": "Usuń objawy dla daty",
+      "description": "Usuwa wszystkie dane o objawach dla wybranej daty.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "get_symptom": {
+      "name": "Pobierz objawy dla daty",
+      "description": "Pobiera dane o objawach dla wybranej daty.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "compare_current_cycle": {
+      "name": "Porównaj bieżący cykl",
+      "description": "Porównuje bieżący, jeszcze trwający cykl z ostatnią średnią (do 7 ostatnich zakończonych cykli): ile dni już trwa względem średniej długości cyklu oraz ile dni z bólem zapisano dotąd względem średniej na zakończony cykl. Tylko odczyt, niczego nie zmienia.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "get_last_cycle_summary": {
+      "name": "Pobierz podsumowanie ostatniego cyklu",
+      "description": "Zwraca podsumowanie ostatniego zakończonego cyklu (między dwoma najnowszymi początkami cyklu): długość cyklu w porównaniu ze średnią wcześniejszych cykli, dni okresu, dni z bólem, dni z wpisami, najczęstsze objawy i rozkład obfitości krwawienia. Tylko odczyt, niczego nie zmienia.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "confirm_contraception_renewal": {
+      "name": "Potwierdź odnowienie antykoncepcji",
+      "description": "Zapisuje, że bieżąca metoda antykoncepcji została odnowiona (wkładka domaciczna, implant, zastrzyk) lub że rozpoczęto nowy plaster, pierścień lub opakowanie tabletek (pierwszy dzień opakowania), dzięki czemu okres do odnowienia, rytm plastra/pierścienia lub blister tabletek liczy się od tej daty. Bez podania daty używany jest dzisiejszy dzień.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dzień odnowienia lub rozpoczęcia nowego opakowania (RRRR-MM-DD). Domyślnie dzisiaj."
+        }
+      }
+    },
+    "create_periods_from_bleeding": {
+      "name": "Utwórz okresy z krwawień",
+      "description": "Dodaje dni okresu dla zapisanych krwawień, które nigdy nie zostały uznane za okres. Krwawienie w ciągu 14 dni po dniu okresu jest liczone jako krwawienie międzymiesiączkowe i nie jest zamieniane w okres. Zwraca dodane daty.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "set_pregnancy_mode": {
+      "name": "Ustaw tryb ciąży",
+      "description": "Włącza lub wyłącza tryb ciąży. Po włączeniu czujnik podaje stan ciąży z liczbą tygodni i terminem porodu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "is_pregnant": {
+          "name": "W ciąży",
+          "description": "Włącza lub wyłącza tryb ciąży."
+        },
+        "pregnancy_start_date": {
+          "name": "Data początku ciąży",
+          "description": "Pierwszy dzień ostatniej miesiączki."
+        }
+      }
+    },
+    "update_pregnancy_date": {
+      "name": "Zaktualizuj datę początku ciąży",
+      "description": "Aktualizuje pierwszy dzień ostatniej miesiączki używany do obliczeń ciąży.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "pregnancy_start_date": {
+          "name": "Data początku ciąży",
+          "description": "Pierwszy dzień ostatniej miesiączki."
+        }
+      }
+    },
+    "set_menarche_mode": {
+      "name": "Ustaw tryb pierwszej miesiączki",
+      "description": "Włącza śledzenie przed pierwszą miesiączką lub potwierdza, że już wystąpiła. Służy do śledzenia oznak dojrzewania przed pierwszym okresem.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "is_menarche": {
+          "name": "Pierwsza miesiączka wystąpiła",
+          "description": "Czy pierwszy okres już wystąpił."
+        },
+        "estimated_menarche_date": {
+          "name": "Szacowana data pierwszej miesiączki",
+          "description": "Spodziewana data pierwszego okresu."
+        },
+        "family_menarche_age": {
+          "name": "Wiek pierwszej miesiączki w rodzinie",
+          "description": "Wiek, w którym bliskie krewne miały pierwszy okres."
+        }
+      }
+    },
+    "update_menarche_date": {
+      "name": "Zaktualizuj datę pierwszej miesiączki",
+      "description": "Zapisuje rzeczywistą datę pierwszej miesiączki (menarche).",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "log_first_period": {
+      "name": "Zapisz pierwszy okres",
+      "description": "W jednym kroku zapisuje datę pierwszej miesiączki i dodaje pierwszy początek cyklu. Użyj, aby wyprowadzić profil z trybu przed pierwszą miesiączką, gdy zacznie się pierwszy okres.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data w formacie RRRR-MM-DD."
+        }
+      }
+    },
+    "get_menarche_info": {
+      "name": "Pobierz informacje o pierwszej miesiączce",
+      "description": "Pobiera dane śledzenia pierwszej miesiączki i okresu przed nią dla profilu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        }
+      }
+    },
+    "add_pre_menarche_sign": {
+      "name": "Dodaj oznakę dojrzewania",
+      "description": "Zapisuje lub aktualizuje oznakę dojrzewania w śledzeniu przed pierwszą miesiączką (klasyfikacja według skali Tannera).",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "pre_menarche_sign": {
+          "name": "Oznaka dojrzewania",
+          "description": "Oznaka dojrzewania do zapisania."
+        },
+        "tanner_stage": {
+          "name": "Stopień w skali Tannera",
+          "description": "Stopień oznaki w skali Tannera, np. stage_2."
+        }
+      }
+    },
+    "remove_pre_menarche_sign": {
+      "name": "Usuń oznakę dojrzewania",
+      "description": "Usuwa zapisaną oznakę dojrzewania ze śledzenia przed pierwszą miesiączką.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "pre_menarche_sign": {
+          "name": "Oznaka dojrzewania",
+          "description": "Oznaka dojrzewania do zapisania."
+        }
+      }
+    },
+    "set_menopause_mode": {
+      "name": "Ustaw tryb menopauzy",
+      "description": "Włącza lub wyłącza tryb śledzenia menopauzy.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "is_menopause": {
+          "name": "Menopauza",
+          "description": "Włącza lub wyłącza tryb śledzenia menopauzy."
+        },
+        "menopause_start_date": {
+          "name": "Data początku menopauzy",
+          "description": "Data, w której zaczęła się menopauza."
+        }
+      }
+    },
+    "update_menopause_date": {
+      "name": "Zaktualizuj datę menopauzy",
+      "description": "Aktualizuje datę początku menopauzy.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "menopause_start_date": {
+          "name": "Data początku menopauzy",
+          "description": "Data, w której zaczęła się menopauza."
+        }
+      }
+    },
+    "save_timer_state": {
+      "name": "Zapisz stan minutnika",
+      "description": "Zapisuje bieżący stan minutnika (pozostały czas, wybrany produkt, działa/wstrzymany), aby przetrwał odświeżenie strony i był dostępny na innych urządzeniach. Wywoływane automatycznie przez kartę minutnika.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "remaining_seconds": {
+          "name": "Pozostałe sekundy",
+          "description": "Sekundy pozostałe na minutniku."
+        },
+        "total_seconds": {
+          "name": "Łączna liczba sekund",
+          "description": "Całkowity czas minutnika w sekundach."
+        },
+        "selected_product": {
+          "name": "Wybrany produkt",
+          "description": "Produkt, dla którego używany jest minutnik."
+        },
+        "is_running": {
+          "name": "Działa",
+          "description": "Czy minutnik działa (true), czy jest wstrzymany (false)."
+        },
+        "saved_at": {
+          "name": "Zapisano o",
+          "description": "Czas zapisu jako znacznik czasu w milisekundach."
+        }
+      }
+    },
+    "export_doctor_report": {
+      "name": "Eksportuj raport dla lekarza (HTML)",
+      "description": "Tworzy profesjonalny raport medyczny HTML z historii cyklu i danych o objawach. Plik jest zapisywany w `/config/menstruation_cycle_exports/`. Otwórz go w przeglądarce i użyj „Drukuj do PDF”, aby utworzyć plik PDF.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "days_back": {
+          "name": "Dni wstecz",
+          "description": "Ile dni wstecz obejmuje raport."
+        },
+        "patient_name": {
+          "name": "Imię i nazwisko pacjentki",
+          "description": "Imię i nazwisko widoczne w raporcie."
+        },
+        "patient_birthdate": {
+          "name": "Data urodzenia pacjentki",
+          "description": "Data urodzenia widoczna w raporcie."
+        },
+        "language": {
+          "name": "Język",
+          "description": "Język raportu."
+        }
+      }
+    },
+    "export_wall_calendar": {
+      "name": "Eksportuj kalendarz ścienny (HTML)",
+      "description": "Zapisuje jednostronicowy kalendarz roczny do druku w `/config/menstruation_cycle_exports/`. Otwórz plik w przeglądarce i wydrukuj go lub użyj „Drukuj do PDF”.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "year": {
+          "name": "Rok",
+          "description": "Rok kalendarzowy (domyślnie bieżący)."
+        },
+        "language": {
+          "name": "Język",
+          "description": "Język kalendarza."
+        },
+        "title": {
+          "name": "Tytuł",
+          "description": "Nagłówek kalendarza."
+        },
+        "style": {
+          "name": "Styl",
+          "description": "Wygląd kalendarza: auto, standard lub teen."
+        }
+      }
+    },
+    "set_profile_visibility": {
+      "name": "Ustaw widoczność profilu",
+      "description": "Ustawia, ile danych o cyklu/objawach tego profilu pojawia się w atrybutach czujnika (karty pulpitu i skrócone widoki w aplikacjach mobilnych). \"full\" pokazuje wszystko jak dotychczas. \"status_only\" ogranicza dane do samych prognoz (następny przewidywany początek, średnia długość cyklu, czas trwania okresu) - bez objawów, nastroju, antykoncepcji, ciąży i pierwszej miesiączki. \"private\" ukrywa wszystko poza tym, że profil istnieje. Poniżej poziomu \"full\" usługi zwracające dane profilu (get_full_history, get_cycle_predictions, ...) odpowiadają tylko administratorom. Tę usługę mogą wywołać tylko administratorzy.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja",
+          "description": "Docelowy czujnik cyklu menstruacyjnego."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "entry_id": {
+          "name": "ID wpisu",
+          "description": "Identyfikator wpisu konfiguracji."
+        },
+        "level": {
+          "name": "Poziom widoczności",
+          "description": "full, status_only lub private."
+        },
+        "revert_after_minutes": {
+          "name": "Przywróć po (minuty)",
+          "description": "Opcjonalnie. Przywraca poprzedni poziom po podanej liczbie minut (od 1 do 1440), także po ponownym uruchomieniu Home Assistanta. Ustawienie poziomu bez tego pola anuluje oczekujące przywrócenie."
+        }
+      }
+    },
+    "get_household_summary": {
+      "name": "Pobierz podsumowanie domowników",
+      "description": "Szybki przegląd (tylko odczyt) wszystkich załadowanych profili (np. ile profili ma teraz okres lub dni płodne). Uwzględnia visibility_level każdego profilu — profil ustawiony jako \"private\" wlicza się tylko do łącznej liczby, a jego wpis pokazuje jedynie, że istnieje."
+    },
+    "get_dashboard_prefs": {
+      "name": "Pobierz preferencje panelu",
+      "description": "Wewnętrzne: odczytuje zapisane ustawienia widżetów/kategorii panelu (widoczność, kolejność) zalogowanej osoby dla profilu, aby panel był zsynchronizowany między przeglądarkami i urządzeniami, a nie przypisany do localStorage jednej przeglądarki. Nie jest przeznaczone do automatyzacji.",
+      "fields": {
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        }
+      }
+    },
+    "save_dashboard_prefs": {
+      "name": "Zapisz preferencje panelu",
+      "description": "Wewnętrzne: zapisuje ustawienia widżetów/kategorii panelu (widoczność, kolejność) zalogowanej osoby dla profilu. Nie jest przeznaczone do automatyzacji.",
+      "fields": {
+        "profile": {
+          "name": "Profil",
+          "description": "Identyfikator (slug) skonfigurowanego profilu."
+        },
+        "prefs": {
+          "name": "Preferencje",
+          "description": "Preferencje panelu (kolejność i widoczność widżetów) jako obiekt."
+        }
+      }
+    }
+  },
+  "issues": {
+    "migrate_config_entry": {
+      "title": "Cykl menstruacyjny: wymagana migracja integracji",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Dokończ migrację",
+            "description": "Nazwa integracji **{old_domain}** została zmieniona na **{new_domain}**.\n\nProfil: **{entry_title}**\n\nDane czujników i historia zostają zachowane. Wybierz **Zatwierdź**, aby dokończyć migrację."
+          }
+        }
+      }
+    },
+    "rename_entities": {
+      "title": "Cykl menstruacyjny: dostępna aktualizacja nazw ID encji",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Zaktualizuj nazwy encji",
+            "description": "Profil: **{entry_title}**\n\nTe encje nadal używają starszego schematu ID, sprzed czasu, gdy integracja zaczęła dodawać do ID encji przedrostek `menstruation_` ułatwiający wyszukiwanie:\n\n{renames_list}\n\nZmiana nazw zachowuje całą historię i statystyki, ale **pulpity, automatyzacje i skrypty odwołujące się do starego ID encji trzeba potem zaktualizować ręcznie**. Wybierz **Zatwierdź**, aby zmienić nazwy, lub zamknij okno, aby zachować obecne ID."
+          }
+        }
+      }
+    },
+    "stale_ics_token": {
+      "title": "Cykl menstruacyjny: token kanału kalendarza dawno nie był zmieniany",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Utwórz nowy token kanału kalendarza",
+            "description": "Profil: **{entry_title}**\n\nAdres URL subskrypcji kalendarza (ICS) tego profilu nadal używa tokenu, który od dawna nie był zmieniany. Każdy, kto kiedykolwiek miał ten adres (stare urządzenie, udostępniony kalendarz, zrzut ekranu, ...), nadal może odczytać prognozy tego profilu, ponieważ kanał nie ma osobnego logowania. Wybierz **Zatwierdź**, aby utworzyć nowy token: istniejące subskrypcje przestaną działać i trzeba je będzie skonfigurować ponownie z nowym adresem. Możesz też zamknąć okno, aby zachować obecny token."
+          }
+        }
+      }
+    },
+    "low_prediction_confidence": {
+      "title": "Cykl menstruacyjny: prognozy mają na razie niską pewność",
+      "description": "Profil: **{entry_title}**\n\nTen profil ma {valid_cycles} z {min_valid_cycles} ostatnich cykli potrzebnych do dokładnych prognoz - dni płodne i owulacja są nadal szacowane w przybliżeniu. To nie błąd, tylko normalna część początku: prognozy automatycznie stają się dokładniejsze wraz z liczbą zapisanych cykli. Nie musisz nic robić; odrzuć to zgłoszenie, jeśli nie chcesz go widzieć podczas budowania historii."
+    },
+    "hospital_bag_incomplete": {
+      "title": "Cykl menstruacyjny: lista do torby do szpitala ma jeszcze otwarte pozycje",
+      "description": "Profil: **{entry_title}**\n\nDo terminu porodu ({due_date}) pozostało około {days_until_due} dni, a na liście do torby do szpitala są jeszcze niezaznaczone pozycje: {remaining_items}. Nic nie dzieje się automatycznie - otwórz listę zadań **Torba do szpitala**, aby przejrzeć lub odhaczyć pozycje, albo odrzuć to zgłoszenie, jeśli masz już wszystko pod kontrolą."
+    },
+    "pregnancy_overdue": {
+      "title": "Cykl menstruacyjny: tryb ciąży jest nadal aktywny po terminie porodu",
+      "description": "Profil: **{entry_title}**\n\nOd terminu porodu ({due_date}) minęło dni: {days_overdue}, ale tryb ciąży jest nadal włączony, więc licznik tygodni wciąż rośnie. Nic nie dzieje się automatycznie - jeśli ciąża się zakończyła lub dziecko już się urodziło, wyłącz tryb ciąży usługą **set_pregnancy_mode** (lub rozpocznij etap połogu); jeśli termin wpisano błędnie, popraw go usługą **update_pregnancy_date**. Odrzuć to zgłoszenie, jeśli wszystko jest w porządku."
+    },
+    "storage_integrity": {
+      "title": "Cykl menstruacyjny: wyniki kontroli spójności danych",
+      "description": "Profil: **{entry_title}**\n\nDiagnostyka repair_storage wykryła w tym profilu nieprawidłowości (liczba: {issue_count}), np.: {first_issue}. Mogą być nieszkodliwe (wartość już poprawiona przez normalizację) albo warte sprawdzenia - wywołaj usługę **repair_storage**, aby zobaczyć pełną listę dla każdego profilu. Nic nie dzieje się automatycznie; odrzuć to zgłoszenie po sprawdzeniu lub gdy przestanie być aktualne."
+    },
+    "household_inventory_critical": {
+      "title": "Cykl menstruacyjny: kończą się zapasy domowe",
+      "description": "Następujące produkty osiągnęły krytyczny stan zapasu lub spadły poniżej niego: **{products_list}**. Zostały już dodane do listy zakupów Home Assistanta po osiągnięciu progu ostrzegawczego - to dodatkowe powiadomienie oznacza, że zapas jest teraz krytycznie niski. Uzupełnij go wkrótce lub dostosuj próg krytyczny usługą **manage_household_inventory**, jeśli nie odpowiada rzeczywistemu zużyciu. Odrzuć to zgłoszenie po uzupełnieniu zapasów."
+    },
+    "household_supply_short": {
+      "title": "Cykl menstruacyjny: zapasy mogą nie wystarczyć na następny okres",
+      "description": "W najbliższych dniach spodziewany jest okres, a domowy zapas jest mniejszy niż typowe zużycie na okres (zapas/typowe zużycie): **{products_list}**. Typowe zużycie to średnia z ostatnich zakończonych okresów w dzienniku zużycia, więc jest tylko orientacyjne. Uzupełnij zapasy lub odrzuć to zgłoszenie, jeśli wystarczą."
+    },
+    "low_wellness_score": {
+      "title": "Cykl menstruacyjny: niski wskaźnik samopoczucia",
+      "description": "Profil: **{entry_title}**\n\nWskaźnik samopoczucia tego profilu wynosi obecnie {score}/100 - łączy regularność cyklu, ostatnie dni z bólem i ilość zebranych danych. Ma charakter wyłącznie informacyjny, nie jest poradą medyczną i nic nie dzieje się automatycznie. Jeśli ten stan się utrzymuje, warto przejrzeć ostatnie objawy lub omówić je z lekarzem. Odrzuć to zgłoszenie, jeśli już o tym wiesz."
+    },
+    "profile_inactive": {
+      "title": "Cykl menstruacyjny: profil jest nieaktywny",
+      "description": "Profil: **{entry_title}**\n\nW tym profilu nie dodano nowego wpisu cyklu ani objawów od {days_inactive} dni. To tylko informacja i nic nie dzieje się automatycznie - dodaj nowy wpis, jeśli śledzenie jest nadal aktywne, lub odrzuć to zgłoszenie, jeśli profil jest celowo wstrzymany."
+    },
+    "cycle_pattern_risk": {
+      "title": "Cykl menstruacyjny: wzorzec cyklu warto omówić z lekarzem",
+      "description": "Profil: **{entry_title}**\n\nZapisane dane tego profilu wskazują na nieregularne cykle (długość waha się o około {cycle_std_days} dni) i/lub częste dni z bólem (średnio około {avg_pain_days_per_cycle} dni na cykl). Takie wzorce bywają związane ze schorzeniami takimi jak PCOS lub endometrioza - to NIE jest diagnoza, a jedynie informacyjne dopasowanie wzorca, i nic nie dzieje się automatycznie. Jeśli to się utrzymuje, warto wspomnieć o tym lekarzowi. Odrzuć to zgłoszenie, jeśli już o tym wiesz."
+    },
+    "period_overdue": {
+      "title": "Cykl menstruacyjny: okres się spóźnia",
+      "description": "Profil: **{entry_title}**\n\nOd przewidywanego początku okresu w tym profilu minęło dni: {days_overdue}, a nowego początku cyklu nie zapisano. Cykle mogą się opóźniać z wielu powodów (stres, podróże, choroba, zmiany hormonalne, ciąża), a prognozy to tylko szacunki. To wyłącznie informacja, nie porada medyczna, i nic nie dzieje się automatycznie. Jeśli ciąża jest możliwa, test może to wyjaśnić, a jeśli sytuacja się powtarza, warto omówić ją z lekarzem. Zapisz początek, gdy okres się zacznie, lub odrzuć to zgłoszenie, jeśli już o tym wiesz."
+    },
+    "period_prolonged": {
+      "title": "Cykl menstruacyjny: okres trwa wyjątkowo długo",
+      "description": "Profil: **{entry_title}**\n\nKrwawienie zapisano przez {days} dni z rzędu, czyli dłużej niż zwykle w tym profilu. Okres trwający ponad około tydzień może mieć wiele przyczyn; to wyłącznie informacja, nie porada medyczna - nic nie dzieje się automatycznie. Jeśli krwawienie jest bardzo obfite lub nie ustaje, warto omówić to z lekarzem. Odrzuć to zgłoszenie, jeśli już o tym wiesz."
+    },
+    "pregnancy_test_positive": {
+      "title": "Cykl menstruacyjny: zapisano dodatni test ciążowy",
+      "description": "Profil: **{entry_title}**\n\nDnia {date} zapisano dodatni test ciążowy. Jeśli jesteś w ciąży, możesz włączyć tryb ciąży w panelu lub usługą `menstruation_cycle.set_pregnancy_mode`, aby otrzymywać cotygodniowe informacje i śledzić termin porodu. To wyłącznie informacja, nie porada medyczna, i nic nie jest zmieniane automatycznie. Testy domowe nie zawsze są wiarygodne, dlatego wynik może potwierdzić lekarz. Wskazówka zniknie po włączeniu trybu ciąży, po późniejszym ujemnym teście lub po dwóch tygodniach; możesz ją też odrzucić."
+    },
+    "checkup_overdue": {
+      "title": "Cykl menstruacyjny: może być pora na rutynowe badanie",
+      "description": "Profil: **{entry_title}**\n\nOstatnie zapisane w tym profilu badanie ginekologiczne odbyło się {last_date}, około {months} mies. temu. To przypomnienie jest ustawione w opcjach na {interval} mies.; właściwy odstęp zależy od wieku, historii i lokalnych zaleceń. To wyłącznie informacja, nie porada medyczna, i nic nie dzieje się automatycznie. Zapisz następną wizytę, gdy się odbędzie, lub odrzuć to zgłoszenie, jeśli już o tym wiesz."
+    },
+    "notify_target_unavailable": {
+      "title": "Cykl menstruacyjny: nie można dostarczyć powiadomień",
+      "description": "Profil: **{entry_title}**\n\nCel powiadomień `{target}` nie istnieje lub ostatnia próba jego użycia się nie powiodła, więc przypomnienia dla tego profilu nie docierają. Sprawdź usługę powiadomień w opcjach tego profilu (np. `mobile_app_myphone`). To zgłoszenie zniknie samo, gdy powiadomienie zostanie pomyślnie dostarczone."
+    },
+    "leftover_data": {
+      "title": "Cykl menstruacyjny: dane usuniętego profilu są nadal zapisane",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Usunąć zapisane dane?",
+            "description": "Profil **{entry_title}** został usunięty, ale jego dane są nadal zapisane: historia cyklu, objawy, użycie produktów, stan minutnika i ustawienia panelu. Wybierz, co ma się z nimi stać. Jeśli zamkniesz to okno, nic się nie zmieni. Jeśli ponownie utworzysz profil o tej samej nazwie, to powiadomienie zniknie, a dane zostaną znów użyte. Ten krok nie usuwa stanów ani statystyk długoterminowych z rejestratora; usuwa je czyszczenie rejestratora (purge).",
+            "data": {
+              "action": "Co zrobić z zapisanymi danymi"
+            }
+          }
+        },
+        "error": {
+          "backup_failed": "Nie udało się zapisać pliku kopii zapasowej, więc niczego nie usunięto. Sprawdź wolne miejsce i uprawnienia folderu eksportu."
+        }
+      }
+    },
+    "no_recent_backup": {
+      "title": "Cykl menstruacyjny: brak aktualnej kopii zapasowej",
+      "description": "Twoje profile zawierają zapisane dane, ale nie ma kopii zapasowej nowszej niż {days} dni: ani eksportu, ani kopii Home Assistanta obejmującej tę integrację. Regularne kopie Home Assistanta wystarczą, automatycznie odświeżają czytelną kopię. Możesz też wywołać akcję `menstruation_cycle.export_full_backup` (Narzędzia deweloperskie > Akcje); plik pojawi się w folderze eksportu. Zignoruj to powiadomienie, jeśli Twoje dane są zabezpieczone gdzie indziej."
+    }
+  },
+  "selector": {
+    "onboarding_stage": {
+      "options": {
+        "pre_menarche": "Przed pierwszą miesiączką",
+        "early_menarche": "Wczesna faza nauki po pierwszej miesiączce",
+        "established_cycle": "Ustabilizowany cykl"
+      }
+    },
+    "nfp_analysis_mode": {
+      "options": {
+        "hybrid": "Hybrydowy (zalecany)",
+        "strict": "Ścisły"
+      }
+    },
+    "ics_partner_content": {
+      "options": {
+        "both": "Okresy i dni płodne",
+        "fertile": "Tylko dni płodne",
+        "period": "Tylko okresy"
+      }
+    },
+    "visibility_level": {
+      "options": {
+        "full": "Pełna (domyślnie)",
+        "status_only": "Tylko status",
+        "private": "Prywatna"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Stopnie Celsjusza (°C)",
+        "fahrenheit": "Stopnie Fahrenheita (°F)"
+      }
+    },
+    "import_date_format": {
+      "options": {
+        "auto": "Automatycznie (tylko daty ISO lub z kropkami)",
+        "dmy": "Najpierw dzień (DD/MM/RRRR)",
+        "mdy": "Najpierw miesiąc (MM/DD/RRRR)"
+      }
+    },
+    "export_format": {
+      "options": {
+        "csv": "CSV",
+        "txt": "Tekst (TXT)"
+      }
+    },
+    "backup_import_mode": {
+      "options": {
+        "merge": "Połącz (uzupełnij luki, zachowaj obecne dane)",
+        "overwrite": "Nadpisz (zastąp kopią zapasową)"
+      }
+    },
+    "product_type": {
+      "options": {
+        "tampon": "Tampon",
+        "pad": "Podpaska",
+        "cup": "Kubeczek menstruacyjny",
+        "underwear": "Majtki menstruacyjne",
+        "liner": "Wkładka higieniczna"
+      }
+    },
+    "product_usage_action": {
+      "options": {
+        "used": "Użyto",
+        "emptied": "Opróżniono"
+      }
+    },
+    "inventory_action": {
+      "options": {
+        "set": "Ustaw stan zapasu",
+        "add": "Dodaj do zapasu",
+        "consume": "Zużyj z zapasu",
+        "set_thresholds": "Ustaw progi",
+        "add_to_shopping_list": "Dodaj do listy zakupów",
+        "reset": "Resetuj",
+        "set_area_tracking": "Ustaw śledzenie obszarów"
+      }
+    },
+    "pre_menarche_sign": {
+      "options": {
+        "pubic_hair_growth": "Wzrost owłosienia łonowego",
+        "breast_development": "Rozwój piersi",
+        "height_spurt": "Skok wzrostowy",
+        "mood_changes": "Zmiany nastroju",
+        "acne": "Trądzik",
+        "body_odor": "Zapach ciała",
+        "vaginal_discharge": "Wydzielina z pochwy"
+      }
+    },
+    "report_language": {
+      "options": {
+        "de": "Deutsch",
+        "en": "English",
+        "es": "Español",
+        "fr": "Français",
+        "pl": "Polski",
+        "sv": "Svenska"
+      }
+    },
+    "leftover_data_action": {
+      "options": {
+        "backup_delete_all": "Zapisz plik kopii zapasowej, a potem usuń wszystko",
+        "delete_all": "Usuń wszystko",
+        "keep_history": "Usuń wszystko oprócz historii cyklu",
+        "keep": "Zachowaj wszystko i nie pytaj ponownie"
+      }
+    },
+    "wall_calendar_style": {
+      "options": {
+        "auto": "Automatycznie",
+        "standard": "Standardowy",
+        "teen": "Nastolatka"
+      }
+    }
+  }
+}

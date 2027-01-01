@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from html import escape
 from typing import Any
 
-WALL_CALENDAR_LANGUAGES = ("de", "en", "es", "fr", "sv")
+WALL_CALENDAR_LANGUAGES = ("de", "en", "es", "fr", "pl", "sv")
 WALL_CALENDAR_TITLE_MAX = 100
 WALL_CALENDAR_STYLES = ("auto", "standard", "teen")
 TEEN_UNDER_AGE = 16
@@ -60,6 +60,17 @@ _TEXT: dict[str, dict[str, Any]] = {
         "ovulation": "Ägglossning (uppskattning)", "symptom": "Symtom loggade",
         "footer": "Baserat på dina egna anteckningar - bara uppskattningar, inga medicinska råd och ingen preventivmetod. Skapad {date}.",
         "rough": "De fertila dagarna är bara en grov uppskattning (få loggade cykler hittills).",
+    },
+    "pl": {
+        "months": ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"],
+        "weekdays": ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."],
+        "period": "Okres (zapisany)",
+        "predicted": "Okres (spodziewany)",
+        "fertile": "Dni płodne (szacunek)",
+        "ovulation": "Owulacja (szacunek)",
+        "symptom": "Zapisane objawy",
+        "footer": "Na podstawie Twoich wpisów - tylko szacunki, nie porada medyczna ani metoda antykoncepcji. Utworzono {date}.",
+        "rough": "Dni płodne to tylko przybliżony szacunek (na razie mało zapisanych cykli).",
     },
 }
 

@@ -3,6 +3,7 @@
 ## 1.11.0
 
 ### Added
+- **Polish translation:** settings, services, dashboard, cards, notifications, calendar/ICS feed, logbook, doctor report and wall calendar.
 - **Notifications: link to the profile.** Every reminder now carries an "Open profile" button (mobile app) or link (persistent notification) to `/cycle-dashboard?profile=<profile>`, so a missed entry can be logged afterwards. The dashboard panel opens that profile once per link, whatever was selected before. Only added while the dashboard panel is switched on (`tests/dashboard-notification-link.test.js`, `tests/test_notifications.py`).
 
 ### Fixed
