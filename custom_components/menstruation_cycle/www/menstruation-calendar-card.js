@@ -155,6 +155,9 @@ class MenstruationCalendarCard extends HTMLElement {
         confidence_high: 'High confidence',
         confidence_medium: 'Medium confidence',
         confidence_low: 'Low confidence',
+        confidence_letter_high: 'H',
+        confidence_letter_medium: 'M',
+        confidence_letter_low: 'L',
         confidence_unknown: 'Unknown confidence',
         learning_phase: 'Learning phase',
         low_confidence_badge: 'Low confidence',
@@ -1504,7 +1507,7 @@ class MenstruationCalendarCard extends HTMLElement {
       const visibleText = [
         day,
         this._config?.show_cycle_day_numbers && Number.isFinite(st.cycleDay) ? st.cycleDay : '',
-        isPredictedDay ? (confidenceLevel === 'high' ? 'H' : confidenceLevel === 'medium' ? 'M' : 'L') : '',
+        isPredictedDay ? this._t(`confidence_letter_${confidenceLevel === 'high' || confidenceLevel === 'medium' ? confidenceLevel : 'low'}`) : '',
       ].filter((part) => part !== '').join(' ');
       items.push(`
         <button
@@ -1523,7 +1526,7 @@ class MenstruationCalendarCard extends HTMLElement {
           ${pain ? `<span class="pain-bar pain-${pain >= 7 ? 'high' : (pain >= 4 ? 'mid' : 'low')}" style="width:calc((100% - 14px) * ${pain / 10})" aria-hidden="true"></span>` : ''}
           ${intermenstrual ? '<span class="im-mark" aria-hidden="true"></span>' : ''}
           ${isLutealForecast ? '<span class="luteal-mark" aria-hidden="true"></span>' : ''}
-          ${isPredictedDay ? `<span class="confidence-chip" aria-hidden="true">${confidenceLevel === 'high' ? 'H' : confidenceLevel === 'medium' ? 'M' : 'L'}</span>` : ''}
+          ${isPredictedDay ? `<span class="confidence-chip" aria-hidden="true">${this._t(`confidence_letter_${confidenceLevel === 'high' || confidenceLevel === 'medium' ? confidenceLevel : 'low'}`)}</span>` : ''}
           ${(this._config?.show_ovulation_marker !== false && (st.isOvulation || st.isPredictedOvulation))
             ? `<span class="ovulation-dot${st.isPredictedOvulation ? ' predicted' : ''}" aria-hidden="true"></span>`
             : ''}
@@ -1694,7 +1697,7 @@ class MenstruationCalendarCard extends HTMLElement {
     const title = this._config?.title || this._t('title');
 
     if (model.missing) {
-      this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px">Entity not found</div></ha-card>`;
+      this.shadowRoot.innerHTML = `<ha-card><div style="padding:16px">${this._t('entity_not_found')}</div></ha-card>`;
       return;
     }
 
@@ -1977,9 +1980,9 @@ class MenstruationCalendarCard extends HTMLElement {
             ${this._config?.show_fertile_period !== false ? `<span class="legend-item"><span class="swatch fertile"></span> ${this._t('fertile')}</span>` : ''}
             ${this._config?.show_ovulation_marker !== false && !(model.learningPhase && String(model.predictionGating?.confidence || 'low').toLowerCase() === 'low') ? `<span class="legend-item"><span class="swatch ovulation"></span> ${this._t('ovulation')}</span>` : ''}
             ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch predicted-period"></span> ${this._t('predicted_period')}</span>` : ''}
-            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-high"></span> ${this._t('confidence_high')}</span>` : ''}
-            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-medium"></span> ${this._t('confidence_medium')}</span>` : ''}
-            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-low"></span> ${this._t('confidence_low')}</span>` : ''}
+            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-high"></span> ${this._t('confidence_letter_high')} – ${this._t('confidence_high')}</span>` : ''}
+            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-medium"></span> ${this._t('confidence_letter_medium')} – ${this._t('confidence_medium')}</span>` : ''}
+            ${this._config?.show_predicted_cycles !== false ? `<span class="legend-item"><span class="swatch conf-low"></span> ${this._t('confidence_letter_low')} – ${this._t('confidence_low')}</span>` : ''}
             ${model.currentPeriodTailSet?.size > 0 ? `<span class="legend-item"><span class="swatch current-period-tail"></span> ${this._t('predicted_current_period')}</span>` : ''}
             ${model.nfpAnalysis && model.nfpAnalysis.ovulation_detected && model.nfpAnalysis.confidence_level !== 'low' ? `<span class="legend-item nfp-method-badge"><img src="/menstruation_cycle/assets/state/nfp.svg" alt="NFP Method" class="method-icon" /><span>NFP</span></span>` : (model.sensorOvulation ? `<span class="legend-item nfp-method-badge"><img src="/menstruation_cycle/assets/state/hybrid.svg" alt="Standard Method" class="method-icon" /><span>Standard</span></span>` : '')}
           </div>

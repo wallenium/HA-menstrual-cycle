@@ -1595,5 +1595,8 @@
   "dashboard_po_progesterone": "Progestérone",
   "dashboard_po_lh_surge": "Pic de LH",
   "dashboard_po_lh_surge_ovulation": "Pic de LH (ovulation)",
-  "dashboard_po_curve_note": "La forme de la courbe est typique (pas de valeurs hormonales mesurées) ; l'axe du temps repose sur les données réelles de ton cycle."
+  "dashboard_po_curve_note": "La forme de la courbe est typique (pas de valeurs hormonales mesurées) ; l'axe du temps repose sur les données réelles de ton cycle.",
+  "confidence_letter_high": "É",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "F"
 }

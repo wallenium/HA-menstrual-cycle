@@ -1595,5 +1595,8 @@
   "dashboard_po_progesterone": "Progesteron",
   "dashboard_po_lh_surge": "LH-topp",
   "dashboard_po_lh_surge_ovulation": "LH-topp (ägglossning)",
-  "dashboard_po_curve_note": "Kurvans form är typisk (inga uppmätta hormonvärden); tidsaxeln bygger på dina verkliga cykeldata."
+  "dashboard_po_curve_note": "Kurvans form är typisk (inga uppmätta hormonvärden); tidsaxeln bygger på dina verkliga cykeldata.",
+  "confidence_letter_high": "H",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "L"
 }

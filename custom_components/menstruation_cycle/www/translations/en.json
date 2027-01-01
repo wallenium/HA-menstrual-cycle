@@ -1595,5 +1595,8 @@
   "dashboard_po_progesterone": "Progesterone",
   "dashboard_po_lh_surge": "LH surge",
   "dashboard_po_lh_surge_ovulation": "LH surge (ovulation)",
-  "dashboard_po_curve_note": "The curve shape is typical (not measured hormone levels); the time axis is based on your real cycle data."
+  "dashboard_po_curve_note": "The curve shape is typical (not measured hormone levels); the time axis is based on your real cycle data.",
+  "confidence_letter_high": "H",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "L"
 }

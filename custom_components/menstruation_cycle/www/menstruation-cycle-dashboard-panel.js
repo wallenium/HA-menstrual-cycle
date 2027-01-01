@@ -8477,7 +8477,7 @@
 
       const today = new Date();
       const selectedYear = this._yearOverviewYear || today.getFullYear();
-      const isDe = this._lang === 'de';
+      const mondayFirst = this._lang !== 'en';
 
       // Show the full period span (start day + following days), not just the start
       // day, using the best available average-duration source: actual measured
@@ -8548,10 +8548,10 @@
         const monthDate = new Date(selectedYear, mo, 1);
         const yr = selectedYear;
         const daysInMonth = new Date(yr, mo + 1, 0).getDate();
-        const monthLabel = monthDate.toLocaleDateString(isDe ? 'de-DE' : 'en-US', { month: 'short' });
+        const monthLabel = monthDate.toLocaleDateString(mondayFirst ? this._lang : 'en-US', { month: 'short' });
         const isCurrentMonth = yr === today.getFullYear() && mo === today.getMonth();
         const firstWeekday = new Date(yr, mo, 1).getDay();
-        const leadOffset = isDe ? (firstWeekday === 0 ? 6 : firstWeekday - 1) : firstWeekday;
+        const leadOffset = mondayFirst ? (firstWeekday === 0 ? 6 : firstWeekday - 1) : firstWeekday;
 
         const dayCells = [];
         for (let i = 0; i < leadOffset; i++) dayCells.push('<div class="year-day-cell"></div>');

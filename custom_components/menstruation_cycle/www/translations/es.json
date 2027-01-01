@@ -1595,5 +1595,8 @@
   "dashboard_po_progesterone": "Progesterona",
   "dashboard_po_lh_surge": "Pico de LH",
   "dashboard_po_lh_surge_ovulation": "Pico de LH (ovulación)",
-  "dashboard_po_curve_note": "La forma de la curva es típica (no son valores hormonales medidos); el eje de tiempo se basa en los datos reales de tu ciclo."
+  "dashboard_po_curve_note": "La forma de la curva es típica (no son valores hormonales medidos); el eje de tiempo se basa en los datos reales de tu ciclo.",
+  "confidence_letter_high": "A",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "B"
 }
