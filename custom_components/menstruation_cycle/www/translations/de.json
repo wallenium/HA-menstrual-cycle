@@ -1595,5 +1595,8 @@
   "dashboard_po_progesterone": "Progesteron",
   "dashboard_po_lh_surge": "LH-Anstieg",
   "dashboard_po_lh_surge_ovulation": "LH-Anstieg (Eisprung)",
-  "dashboard_po_curve_note": "Kurvenform ist typisiert (keine gemessenen Hormonwerte), Zeitachse basiert auf deinen echten Zyklusdaten."
+  "dashboard_po_curve_note": "Kurvenform ist typisiert (keine gemessenen Hormonwerte), Zeitachse basiert auf deinen echten Zyklusdaten.",
+  "confidence_letter_high": "H",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "N"
 }
