@@ -1154,6 +1154,14 @@ _PHASE_TIP_STRINGS: dict[str, dict[str, str]] = {
         "luteal": "Energin kan borja avta - ett bra tillfalle att trappa ner krävande uppgifter.",
         "late_luteal": "PMS-symtom ar vanligare nu - extra vila kan hjalpa.",
     },
+    "pl": {
+        "period": "Mniejsza energia jest częsta — to dobry czas na odpoczynek i wyrozumiałość dla siebie.",
+        "follicular": "Energia często rośnie — dobry czas na nowe projekty lub intensywniejszy trening.",
+        "fertile_window": "Energia jest często na najwyższym poziomie.",
+        "ovulation_day": "Często dzień największej energii i pewności siebie.",
+        "luteal": "Energia może zacząć spadać — dobry czas, by stopniowo kończyć wymagające zadania.",
+        "late_luteal": "Objawy PMS są teraz bardziej prawdopodobne — może pomóc dodatkowy odpoczynek.",
+    },
 }
 
 

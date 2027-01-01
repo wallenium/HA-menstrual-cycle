@@ -8,7 +8,7 @@ from homeassistant.helpers.translation import async_get_translations
 from test_real_ha import DOMAIN, _add_profile
 
 FOLDER = Path(__file__).resolve().parents[2] / "custom_components" / DOMAIN / "translations"
-LANGS = ("en", "de", "es", "fr", "sv")
+LANGS = ("en", "de", "es", "fr", "pl", "sv")
 CATEGORIES = ("config", "options", "issues", "services", "entity", "selector", "exceptions", "device")
 
 

@@ -2350,7 +2350,7 @@
 
     // Maps the languages we ship to full locale codes for date formatting; any other code is used as is.
     _localeCode() {
-      const map = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES', sv: 'sv-SE' };
+      const map = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES', pl: 'pl-PL', sv: 'sv-SE' };
       return map[this._lang] || (this._lang === 'en' ? 'en-US' : this._lang);
     }
 
@@ -2477,7 +2477,7 @@
             ...(attrs.profile ? { profile: attrs.profile } : {}),
             days_back: this._doctorReportDays || 180,
             ...(patientName ? { patient_name: patientName } : {}),
-            language: ['de', 'en', 'es', 'fr', 'sv'].includes(this._lang) ? this._lang : 'en',
+            language: ['de', 'en', 'es', 'fr', 'pl', 'sv'].includes(this._lang) ? this._lang : 'en',
           },
           return_response: true,
         });
@@ -2516,7 +2516,7 @@
             entity_id: this._selectedEntityId,
             ...(attrs.profile ? { profile: attrs.profile } : {}),
             year,
-            language: ['de', 'en', 'es', 'fr', 'sv'].includes(this._lang) ? this._lang : 'en',
+            language: ['de', 'en', 'es', 'fr', 'pl', 'sv'].includes(this._lang) ? this._lang : 'en',
           },
           return_response: true,
         });
@@ -4247,7 +4247,17 @@
      * a known term).
      */
     _answerCycleQuestion(question, stateObj) {
-      const q = question.toLowerCase();
+      // The intents match German and English words only, so a suggested question in any other language is matched by its English text.
+      const suggested = ['next_period', 'cycle_length', 'fertile', 'phase', 'wellness', 'help']
+        .find((key) => this._t(`dashboard_chat_q_${key}`) === question.trim());
+      const q = (this._lang !== 'de' && suggested ? {
+        next_period: 'When is my next period?',
+        cycle_length: 'How long is my cycle on average?',
+        fertile: 'When is my fertile window?',
+        phase: 'What phase am I in right now?',
+        wellness: "What's my wellness score?",
+        help: 'What can you answer?',
+      }[suggested] : question).toLowerCase();
       const attrs = stateObj?.attributes || {};
       const fallback = this._t('dashboard_chat_fallback') || 'Das konnte ich nicht zuordnen. Frag mich z. B. "Was kannst du beantworten?" für eine Übersicht.';
 

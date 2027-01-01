@@ -45,7 +45,7 @@ class PartnerFeedTests(unittest.TestCase):
         self.assertNotIn("Rough estimate", self._ics(False))
 
     def test_every_language_has_the_note_and_the_feed_asks_calendars_to_refresh(self) -> None:
-        for lang in ("en", "de", "fr", "es", "sv"):
+        for lang in ("en", "de", "fr", "es", "pl", "sv"):
             self.assertTrue(ical._ics_strings(lang)["rough_estimate"], lang)
         text = self._ics(False)
         self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:PT12H", text)

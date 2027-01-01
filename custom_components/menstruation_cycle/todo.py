@@ -16,7 +16,7 @@ aufbaut.
 Die Liste selbst liegt in storage.py's `hospital_bag_items`-Feld (None =
 fuer dieses Profil noch nie angelegt -> wird beim ersten Erkennen einer
 aktiven Schwangerschaft mit DEFAULT_HOSPITAL_BAG_ITEMS (in der HA-Sprache,
-de/en/es/fr/sv, sonst Englisch) vorbefuellt; []
+de/en/es/fr/pl/sv, sonst Englisch) vorbefuellt; []
 bedeutet dagegen "Nutzer hat bewusst alle Eintraege geloescht" und wird NICHT
 erneut mit den Default-Eintraegen aufgefuellt).
 
@@ -54,7 +54,7 @@ from .sensor import _device_info_for_entry
 
 _LOGGER = logging.getLogger(__name__)
 
-# Seed items per Home Assistant language (de/en/es/fr/sv); anything else falls back to English.
+# Seed items per Home Assistant language (de/en/es/fr/pl/sv); anything else falls back to English.
 DEFAULT_HOSPITAL_BAG_ITEMS: dict[str, list[str]] = {
     "de": [
         "Mutterpass / Ausweisdokumente",
@@ -115,6 +115,18 @@ DEFAULT_HOSPITAL_BAG_ITEMS: dict[str, list[str]] = {
         "Kontaktlista (barnmorska, partner, familj)",
         "Bilbarnstol / babyskydd för hemfärden",
         "Necessär och kosmetika",
+    ],
+    "pl": [
+        "Karta ciąży / dokumenty tożsamości",
+        "Torba do szpitala dla mamy (wygodne ubrania, biustonosz do karmienia, przybory toaletowe)",
+        "Torba do szpitala dla dziecka (pierwsze ubranka, kocyk)",
+        "Ładowarka i powerbank",
+        "Przekąski i napoje",
+        "Aparat / telefon do zdjęć",
+        "Plan porodu (wydrukowany)",
+        "Lista kontaktów (położna, partner, rodzina)",
+        "Fotelik samochodowy / nosidełko na drogę do domu",
+        "Kosmetyczka i kosmetyki",
     ],
 }
 

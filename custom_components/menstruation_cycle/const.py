@@ -519,7 +519,7 @@ SERVICE_FIELD_PATIENT_BIRTHDATE = "patient_birthdate"
 SERVICE_FIELD_LANGUAGE = "language"
 SERVICE_FIELD_STYLE = "style"
 # Languages the doctor report is available in.
-DOCTOR_REPORT_LANGUAGES = ("de", "en", "es", "fr", "sv")
+DOCTOR_REPORT_LANGUAGES = ("de", "en", "es", "fr", "pl", "sv")
 SERVICE_FIELD_VISIBILITY_LEVEL = "level"
 SERVICE_FIELD_REVERT_AFTER_MINUTES = "revert_after_minutes"
 # noncycle_data key: {"at": ISO time, "level": level to restore} while a temporary visibility change is pending.

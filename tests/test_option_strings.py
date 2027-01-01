@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 COMPONENT_ROOT = Path(__file__).resolve().parents[1] / "custom_components" / "menstruation_cycle"
-STRING_FILES = ["strings.json", *(f"translations/{lang}.json" for lang in ("de", "en", "es", "fr", "sv"))]
+STRING_FILES = ["strings.json", *(f"translations/{lang}.json" for lang in ("de", "en", "es", "fr", "pl", "sv"))]
 # self-explanatory fields (birth_date explains itself in its label)
 NO_DESCRIPTION_NEEDED = {"friendly_name", "icon", "birth_date"}
 

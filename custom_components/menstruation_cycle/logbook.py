@@ -30,7 +30,7 @@ visibility_level: private already skips firing all three events at the
 source (sensor.py / __init__.py) - nothing to filter here.
 
 Messages are localized via hass.config.language (the instance-wide default
-language), same mechanism and same 5 languages (de/en/es/fr/sv) as
+language), same mechanism and same 6 languages (de/en/es/fr/pl/sv) as
 __init__.py's _notify_strings/_NOTIFY_STRINGS for push notifications - the
 logbook has no per-viewer language of its own to hook into, so this is the
 same instance-level granularity HA's own translation system uses elsewhere
@@ -158,6 +158,33 @@ _LOGBOOK_STRINGS: dict[str, dict[str, Any]] = {
             "neutral": "neutral fas", "pregnant": "graviditet",
             "pre_menarche": "spårning innan mensdebut", "menarche": "mensdebut",
             "menopause": "klimakteriet", "postpartum": "eftervård",
+        },
+    },
+    "pl": {
+        "consumed": "zużycie: {quantity}x {product}",
+        "consumed_in_area": "zużycie: {quantity}x {product}, obszar: {area}",
+        "state_changed": "status cyklu zmienił się na: {state}",
+        "cycle_start_logged": "zapisano początek okresu: {date}",
+        "pill_taken": "przyjęto tabletkę: {date}",
+        "lh_positive": "zapisano pierwszy dodatni test owulacyjny w cyklu: {date}",
+        "ovulation_confirmed": "potwierdzono wzrost temperatury (od {date})",
+        "products": {
+            "tampon": "tampony",
+            "pad": "podpaski",
+            "liner": "wkładki higieniczne",
+            "underwear": "majtki menstruacyjne",
+            "cup": "kubeczek menstruacyjny",
+        },
+        "states": {
+            "period": "okres",
+            "fertile": "dni płodne",
+            "pms": "PMS",
+            "neutral": "faza neutralna",
+            "pregnant": "ciąża",
+            "pre_menarche": "śledzenie przed pierwszą miesiączką",
+            "menarche": "pierwsza miesiączka",
+            "menopause": "menopauza",
+            "postpartum": "połóg",
         },
     },
 }
